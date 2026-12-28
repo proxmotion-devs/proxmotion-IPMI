@@ -4,15 +4,15 @@ No implementation or release dates are approved. Each milestone ends with a revi
 
 ## M0 · Decide how modules connect
 
-- [ ] Choose a standalone service or panel package and document the minimum supported panel version.
-- [ ] Agree on node identity, access roles, credential ownership, collector placement and removal policy.
+- [x] Choose a standalone service or panel package and document the minimum supported panel version. *(Installable panel extension package `hardware-monitor` on Extension API `1.0`, panel `>=1.1.0 <2.0.0`.)*
+- [x] Agree on node identity, access roles, credential ownership, collector placement and removal policy. *(Owned by the panel extension runtime: node/location binding, `extensions.view`/`extensions.manage`, panel-encrypted credentials, isolated scheduled collector process, and history-preserving disable/uninstall.)*
 - [ ] Confirm the first two lab machines and availability of a reference power meter.
 
 ## M1 · Validate device capabilities
 
 - [ ] Start with Dell R630 / iDRAC8 and IBM x3650 M4 / IMM2. Add an HPE iLO pilot when available.
 - [ ] Compare API readings with the controller display. Record firmware, license, units and unavailable fields.
-- [ ] Prepare anonymized fixtures for routine automated checks. Keep live hardware checks opt-in and limited to authorized lab controllers.
+- [ ] Prepare anonymized fixtures for routine automated checks. Keep live hardware checks opt-in and limited to authorized lab controllers. *(Synthetic fixtures written from public Redfish schemas are in `fixtures/`; anonymized captures from real controllers remain pending.)*
 
 ## M2 · Hardware dashboard
 

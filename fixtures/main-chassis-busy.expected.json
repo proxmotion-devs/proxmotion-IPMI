@@ -1,0 +1,26 @@
+{
+    "device": {},
+    "components": [
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "unknown",
+            "details": {},
+            "problem": "Some parts did not answer or were beyond the limits of one reading. What is missing here may still exist."
+        }
+    ],
+    "metrics": [
+        {
+            "key": "power-shelf.input_watts",
+            "label": "Chassis 1 input power",
+            "value": 75,
+            "unit": "watt",
+            "component": null
+        }
+    ],
+    "state": {
+        "readings": 5,
+        "main_chassis": "Node"
+    }
+}

@@ -1,0 +1,76 @@
+{
+    "state": {
+        "readings": 4,
+        "main_chassis": "Node"
+    },
+    "GET /redfish/v1": {
+        "status": 200,
+        "json": {
+            "@odata.id": "/redfish/v1",
+            "RedfishVersion": "1.6.0",
+            "Chassis": {
+                "@odata.id": "/redfish/v1/Chassis"
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis": {
+        "status": 200,
+        "json": {
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/Node"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/Shelf"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/Node": {
+        "status": 200,
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/Node",
+            "Id": "Node",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Power": {
+                "@odata.id": "/redfish/v1/Chassis/Node/Power"
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/Shelf": {
+        "status": 200,
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/Shelf",
+            "Id": "Shelf",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Power": {
+                "@odata.id": "/redfish/v1/Chassis/Shelf/Power"
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/Node/Power": {
+        "status": 503,
+        "json": {
+            "error": {
+                "message": "Busy."
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/Shelf/Power": {
+        "status": 200,
+        "json": {
+            "PowerControl": [
+                {
+                    "MemberId": "0",
+                    "PowerConsumedWatts": 75
+                }
+            ]
+        }
+    }
+}

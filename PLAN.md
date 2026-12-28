@@ -10,12 +10,12 @@
 
 ## Module boundary
 
-- Proxmotion owns node identity, locations, administrator identity and permissions. The module owns device bindings, measurements, tariff history, alerts and reporting.
-- Prefer a documented, versioned integration interface for node lookup and permission checks. Avoid direct dependencies on internal panel database tables. The final choice between an external service and an installable panel package is open.
-- Poll independently of page loads. A proposed collector on the management network sends normalized observations to the module. A controller outage must not block panel operations or VM provisioning.
-- Keep installation, upgrades, migrations, release notes and compatibility requirements in this repository. Define disable, export and uninstall behavior before implementing storage. Disabling collection should preserve history.
-- Separate permissions for viewing health, viewing costs, managing connections and editing tariffs. Keep credentials encrypted and out of browser responses, exports, logs and fixtures. Record configuration changes in an audit trail.
-- First scope is monitoring only. Power operations, firmware updates, fan control and remote consoles are outside this proposal.
+- Proxmotion owns node identity, locations, administrator identity, permissions, encrypted credentials, scheduled polling and measurement storage. Through the panel extension API (`1.0`, targeting panel `>=1.1.0 <2.0.0`), this repository ships as an installable panel extension package (`hardware-monitor`). Tariff history, cost reporting and alerting remain separate panel or follow-up scope.
+- Integration uses the versioned panel extension contract (`collect(Device): Observation`) rather than direct dependencies on internal panel database tables, routes or UI code. The open choice between an external service and an installable panel package is resolved in favor of an installable panel extension package.
+- Poll independently of page loads. The panel's scheduled collector runs the extension in an isolated, read-only PHP child process per reading and sends only the `GET /redfish/v1` requests declared in `extension.json`. A controller outage or failed reading leaves the last good observation in place and does not block panel operations or VM provisioning.
+- Keep manifest compatibility (`>=1.1.0 <2.0.0`), translations (`lang/tr.json`), fixtures and release notes in this repository. Disabling the extension stops polling and preserves history; uninstalling removes the package and stored credentials while keeping paused devices and history until explicitly deleted.
+- Access is governed by the panel's global extension permissions (`extensions.view` and `extensions.manage`) and node/location scoping. Credentials are encrypted by the panel and are never exposed to the extension process, browser responses, exports, logs or fixtures.
+- First scope is read-only Redfish monitoring only. Power operations, firmware updates, fan control and remote consoles are outside scope.
 
 ## Proposed screens
 
@@ -33,10 +33,10 @@ Display Turkish and English labels. Distinguish unsupported, stale, unavailable 
 
 | Family | Candidate interface | First questions to verify |
 | --- | --- | --- |
-| Dell iDRAC8, then newer generations | Redfish or vendor metrics | Cumulative energy units, reset time, input watts, fans, PSU and event log |
-| IBM IMM2 | IPMI, SNMPv3 or vendor metrics | Whether available power is AC input or DC output, fan units and event coverage |
-| HPE iLO 4 and later | Redfish or HPE REST | Generation-specific fields, power history and sensor availability |
-| Lenovo XCC, Supermicro BMC, Huawei iBMC | Capability discovery | Validate one model and firmware at a time before claiming support |
+| Dell iDRAC8, then newer generations | Redfish (`Oem.Dell` where needed) — written from public docs, untested on real hardware | Cumulative energy units, reset time, input watts, fans, PSU and event log |
+| IBM IMM2 | IPMI, SNMPv3 or vendor metrics (not supported by the Redfish extension yet; returns a clear unsupported message) | Whether available power is AC input or DC output, fan units and event coverage |
+| HPE iLO 4 and later | Redfish (`Oem.Hpe` / `Oem.Hp` where needed) — written from public docs, untested on real hardware | Generation-specific fields, power history and sensor availability |
+| Lenovo XCC, Supermicro BMC, generic Redfish | Redfish capability discovery — written from public docs, untested on real hardware | Validate one model and firmware at a time before claiming support |
 | Metered PDU, later | Supported outlet telemetry | Map every PSU feed and avoid double counting chassis totals |
 
 Record controller generation, firmware, license, permissions, sensor source and unit per verified device. A value shown in a vendor web interface may be unavailable over its API.

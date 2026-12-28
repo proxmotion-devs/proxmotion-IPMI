@@ -1,0 +1,129 @@
+{
+    "device": {
+        "vendor": "Dell Inc.",
+        "model": "PowerEdge R630",
+        "serial": "SYNDR801",
+        "firmware": "2.86.86.86"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc-idrac-embedded-1",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "Dell iDRAC",
+                "Generation": "iDRAC 8",
+                "Firmware": "2.86.86.86",
+                "Model": "13G Monolithic"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system-system-embedded-1",
+            "label": "System",
+            "health": "unknown",
+            "details": {
+                "Manufacturer": "Dell Inc.",
+                "Model": "PowerEdge R630",
+                "Serial number": "SYNDR801",
+                "Power state": "On"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-system-embedded-1-cpu-socket-1",
+            "label": "Processor 1",
+            "health": "ok",
+            "details": {
+                "Socket": "CPU.Socket.1",
+                "Manufacturer": "Intel",
+                "Model": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+                "Cores": 14,
+                "Threads": 28
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system-embedded-1-system-board-inlet-temp",
+            "label": "Inlet temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Inlet Temp",
+                "Location": "Intake"
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system-embedded-1-system-board-exhaust-temp",
+            "label": "Exhaust temperature",
+            "health": "unknown",
+            "details": {
+                "Sensor": "System Board Exhaust Temp",
+                "Location": "Exhaust"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-system-embedded-1-system-board-fan1",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Fan1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-system-embedded-1-psu-slot-1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Name": "PS1 Status",
+                "Serial number": "SYNDR8PSU1",
+                "Capacity (W)": 750
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "unknown",
+            "details": {},
+            "problem": "Some parts did not answer or were beyond the limits of one reading. What is missing here may still exist."
+        }
+    ],
+    "metrics": [
+        {
+            "key": "temp-system-embedded-1-system-board-inlet-temp.celsius",
+            "label": "Inlet temperature",
+            "value": 24,
+            "unit": "celsius",
+            "component": "temp-system-embedded-1-system-board-inlet-temp"
+        },
+        {
+            "key": "fan-system-embedded-1-system-board-fan1.rpm",
+            "label": "Fan 1",
+            "value": 3600,
+            "unit": "rpm",
+            "component": "fan-system-embedded-1-system-board-fan1"
+        },
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 174,
+            "unit": "watt",
+            "component": null
+        }
+    ],
+    "state": {
+        "readings": 1,
+        "main_chassis": "System.Embedded.1"
+    }
+}

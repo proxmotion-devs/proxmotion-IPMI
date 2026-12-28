@@ -1,0 +1,404 @@
+{
+    "device": {
+        "vendor": "Dell Inc.",
+        "model": "PowerEdge R640",
+        "serial": "SYNDR901",
+        "firmware": "7.10.30.00",
+        "name": "node01.lab.invalid"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc-idrac-embedded-1",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "Dell iDRAC",
+                "Generation": "iDRAC 9",
+                "Firmware": "7.10.30.00",
+                "Model": "14G Monolithic"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system-system-embedded-1",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "Dell Inc.",
+                "Model": "PowerEdge R640",
+                "Serial number": "SYNDR901",
+                "Part number": "0X45R6A01",
+                "BIOS version": "2.21.2",
+                "Power state": "On"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-system-embedded-1-cpu-socket-1",
+            "label": "Processor 1",
+            "health": "ok",
+            "details": {
+                "Socket": "CPU.Socket.1",
+                "Manufacturer": "Intel",
+                "Model": "Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz",
+                "Architecture": "x86",
+                "Cores": 20,
+                "Threads": 40,
+                "Max speed (MHz)": 3900
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-system-embedded-1-cpu-socket-2",
+            "label": "Processor 2",
+            "health": "ok",
+            "details": {
+                "Socket": "CPU.Socket.2",
+                "Manufacturer": "Intel",
+                "Model": "Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz",
+                "Architecture": "x86",
+                "Cores": 20,
+                "Threads": 40,
+                "Max speed (MHz)": 3900
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-system-embedded-1-dimm-socket-a1",
+            "label": "Memory module 1",
+            "health": "ok",
+            "details": {
+                "Slot": "DIMM A1",
+                "Capacity (GiB)": 32,
+                "Type": "DDR4",
+                "Speed (MHz)": 2933,
+                "Manufacturer": "Samsung",
+                "Part number": "M393A4K40CB2-CVF",
+                "Serial number": "SYNDIMMA1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-system-embedded-1-dimm-socket-b1",
+            "label": "Memory module 2",
+            "health": "ok",
+            "details": {
+                "Slot": "DIMM B1",
+                "Capacity (GiB)": 32,
+                "Type": "DDR4",
+                "Speed (MHz)": 2933,
+                "Manufacturer": "Samsung",
+                "Part number": "M393A4K40CB2-CVF",
+                "Serial number": "SYNDIMMB1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "raid-system-embedded-1-raid-integrated-1-1-0",
+            "label": "Storage controller 1",
+            "health": "ok",
+            "details": {
+                "Name": "PERC H740P Mini",
+                "Manufacturer": "DELL",
+                "Model": "PERC H740P Mini",
+                "Firmware": "51.16.0-4076",
+                "Speed (Gbit/s)": 12
+            },
+            "problem": null
+        },
+        {
+            "kind": "volume",
+            "id": "volume-raid-integrated-1-1-disk-virtual-0",
+            "label": "Volume 1",
+            "health": "ok",
+            "details": {
+                "Name": "Virtual Disk 0",
+                "RAID level": "RAID1",
+                "Capacity (GiB)": 480
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid-integrated-1-1-disk-bay-0",
+            "label": "Drive 1",
+            "health": "ok",
+            "details": {
+                "Name": "Solid State Disk 0:1:0",
+                "Manufacturer": "DELL",
+                "Model": "MZ7LH480HAHQ0D3",
+                "Serial number": "SYNSSD001",
+                "Firmware": "HXT7404Q",
+                "Protocol": "SATA",
+                "Media type": "SSD",
+                "Capacity (GiB)": 480,
+                "Negotiated speed (Gbit/s)": 6,
+                "Predicted life left (%)": 97,
+                "Failure predicted": false
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid-integrated-1-1-disk-bay-1",
+            "label": "Drive 2",
+            "health": "ok",
+            "details": {
+                "Name": "Solid State Disk 0:1:1",
+                "Manufacturer": "DELL",
+                "Model": "MZ7LH480HAHQ0D3",
+                "Serial number": "SYNSSD002",
+                "Firmware": "HXT7404Q",
+                "Protocol": "SATA",
+                "Media type": "SSD",
+                "Capacity (GiB)": 480,
+                "Negotiated speed (Gbit/s)": 6,
+                "Predicted life left (%)": 94,
+                "Failure predicted": false
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system-embedded-1-system-board-inlet-temp",
+            "label": "Inlet temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Inlet Temp",
+                "Location": "Intake",
+                "Upper warning (°C)": 38,
+                "Upper critical (°C)": 42,
+                "Lower warning (°C)": 3,
+                "Lower critical (°C)": -7
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system-embedded-1-system-board-exhaust-temp",
+            "label": "Exhaust temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Exhaust Temp",
+                "Location": "Exhaust",
+                "Upper warning (°C)": 70,
+                "Upper critical (°C)": 75
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system-embedded-1-cpu1-temp",
+            "label": "CPU 1 temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU1 Temp",
+                "Location": "CPU",
+                "Upper warning (°C)": 90,
+                "Upper critical (°C)": 95
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system-embedded-1-cpu2-temp",
+            "label": "CPU 2 temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU2 Temp",
+                "Location": "CPU",
+                "Upper warning (°C)": 90,
+                "Upper critical (°C)": 95
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-system-embedded-1-system-board-fan1a",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Fan1A",
+                "Location": "SystemBoard",
+                "Lower warning": 840,
+                "Lower critical": 600
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-system-embedded-1-system-board-fan2a",
+            "label": "Fan 2",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Fan2A",
+                "Location": "SystemBoard",
+                "Lower warning": 840,
+                "Lower critical": 600
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-redundancy-system-embedded-1-0",
+            "label": "Power redundancy",
+            "health": "ok",
+            "details": {
+                "Redundancy mode": "Failover",
+                "Minimum needed": 1
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-system-embedded-1-psu-slot-1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Name": "PS1 Status",
+                "Manufacturer": "DELL",
+                "Model": "PWR SPLY,750W,RDNT",
+                "Part number": "0PJMDNA01",
+                "Serial number": "SYNPSU001",
+                "Firmware": "00.23.32",
+                "Input type": "AC",
+                "Capacity (W)": 750,
+                "Input voltage (V)": 230,
+                "Input power (W)": 126,
+                "DC output power (W)": 112
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-system-embedded-1-psu-slot-2",
+            "label": "Power supply 2",
+            "health": "ok",
+            "details": {
+                "Name": "PS2 Status",
+                "Manufacturer": "DELL",
+                "Model": "PWR SPLY,750W,RDNT",
+                "Part number": "0PJMDNA01",
+                "Serial number": "SYNPSU002",
+                "Firmware": "00.23.32",
+                "Input type": "AC",
+                "Capacity (W)": 750,
+                "Input voltage (V)": 230,
+                "Input power (W)": 120,
+                "DC output power (W)": 106
+            },
+            "problem": null
+        }
+    ],
+    "metrics": [
+        {
+            "key": "disk-raid-integrated-1-1-disk-bay-0.life_left",
+            "label": "Drive 1 life left",
+            "value": 97,
+            "unit": "percent",
+            "component": "disk-raid-integrated-1-1-disk-bay-0"
+        },
+        {
+            "key": "disk-raid-integrated-1-1-disk-bay-1.life_left",
+            "label": "Drive 2 life left",
+            "value": 94,
+            "unit": "percent",
+            "component": "disk-raid-integrated-1-1-disk-bay-1"
+        },
+        {
+            "key": "temp-system-embedded-1-system-board-inlet-temp.celsius",
+            "label": "Inlet temperature",
+            "value": 23,
+            "unit": "celsius",
+            "component": "temp-system-embedded-1-system-board-inlet-temp"
+        },
+        {
+            "key": "temp-system-embedded-1-system-board-exhaust-temp.celsius",
+            "label": "Exhaust temperature",
+            "value": 36,
+            "unit": "celsius",
+            "component": "temp-system-embedded-1-system-board-exhaust-temp"
+        },
+        {
+            "key": "temp-system-embedded-1-cpu1-temp.celsius",
+            "label": "CPU 1 temperature",
+            "value": 58,
+            "unit": "celsius",
+            "component": "temp-system-embedded-1-cpu1-temp"
+        },
+        {
+            "key": "temp-system-embedded-1-cpu2-temp.celsius",
+            "label": "CPU 2 temperature",
+            "value": 60,
+            "unit": "celsius",
+            "component": "temp-system-embedded-1-cpu2-temp"
+        },
+        {
+            "key": "fan-system-embedded-1-system-board-fan1a.rpm",
+            "label": "Fan 1",
+            "value": 4320,
+            "unit": "rpm",
+            "component": "fan-system-embedded-1-system-board-fan1a"
+        },
+        {
+            "key": "fan-system-embedded-1-system-board-fan2a.rpm",
+            "label": "Fan 2",
+            "value": 4200,
+            "unit": "rpm",
+            "component": "fan-system-embedded-1-system-board-fan2a"
+        },
+        {
+            "key": "psu-system-embedded-1-psu-slot-1.input_watts",
+            "label": "Power supply 1 input power",
+            "value": 126,
+            "unit": "watt",
+            "component": "psu-system-embedded-1-psu-slot-1"
+        },
+        {
+            "key": "psu-system-embedded-1-psu-slot-1.dc_output_watts",
+            "label": "Power supply 1 DC output power",
+            "value": 112,
+            "unit": "watt",
+            "component": "psu-system-embedded-1-psu-slot-1"
+        },
+        {
+            "key": "psu-system-embedded-1-psu-slot-2.input_watts",
+            "label": "Power supply 2 input power",
+            "value": 120,
+            "unit": "watt",
+            "component": "psu-system-embedded-1-psu-slot-2"
+        },
+        {
+            "key": "psu-system-embedded-1-psu-slot-2.dc_output_watts",
+            "label": "Power supply 2 DC output power",
+            "value": 106,
+            "unit": "watt",
+            "component": "psu-system-embedded-1-psu-slot-2"
+        },
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 246,
+            "unit": "watt",
+            "component": null
+        },
+        {
+            "key": "energy.consumed_kwh",
+            "label": "Energy consumed",
+            "value": 1842.6,
+            "unit": "kwh",
+            "component": null
+        }
+    ],
+    "state": {
+        "readings": 1,
+        "main_chassis": "System.Embedded.1"
+    }
+}

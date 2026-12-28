@@ -1,0 +1,272 @@
+{
+    "GET /redfish/v1": {
+        "json": {
+            "@odata.id": "/redfish/v1",
+            "RedfishVersion": "1.11.0",
+            "ProtocolFeaturesSupported": {
+                "ExpandQuery": {
+                    "NoLinks": true,
+                    "Levels": true,
+                    "MaxLevels": 1
+                }
+            },
+            "Managers": { "@odata.id": "/redfish/v1/Managers" },
+            "Systems": { "@odata.id": "/redfish/v1/Systems" },
+            "Chassis": { "@odata.id": "/redfish/v1/Chassis" },
+            "Oem": {
+                "Lenovo": {}
+            }
+        }
+    },
+    "GET /redfish/v1/Managers?$expand=.($levels=1)": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Managers/1",
+                    "Id": "1",
+                    "Model": "XClarity Controller",
+                    "FirmwareVersion": "CDI396O",
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems?$expand=.($levels=1)": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1",
+                    "Id": "1",
+                    "Manufacturer": "Lenovo",
+                    "Model": "ThinkSystem SR650 -[7X06CTO1WW]-",
+                    "SerialNumber": "SYNXCC001",
+                    "PartNumber": "7X06CTO1WW",
+                    "BiosVersion": "IVE182E-3.50",
+                    "HostName": "node03.lab.invalid",
+                    "PowerState": "On",
+                    "Status": { "State": "Enabled", "Health": "OK" },
+                    "Processors": { "@odata.id": "/redfish/v1/Systems/1/Processors" },
+                    "Memory": { "@odata.id": "/redfish/v1/Systems/1/Memory" },
+                    "Storage": { "@odata.id": "/redfish/v1/Systems/1/Storage" }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Processors?$expand=.($levels=1)": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Processors",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/1",
+                    "Id": "1",
+                    "Socket": "CPU 1",
+                    "Manufacturer": "Intel(R) Corporation",
+                    "Model": "Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz",
+                    "ProcessorArchitecture": "x86",
+                    "TotalCores": 16,
+                    "TotalThreads": 32,
+                    "MaxSpeedMHz": 3900,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Memory?$expand=.($levels=1)": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Memory",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Memory/1",
+                    "Id": "1",
+                    "DeviceLocator": "DIMM 1",
+                    "CapacityMiB": 32768,
+                    "MemoryDeviceType": "DDR4",
+                    "OperatingSpeedMhz": 2666,
+                    "Manufacturer": "SK Hynix",
+                    "PartNumber": "HMA84GR7CJR4N-VK",
+                    "SerialNumber": "SYNXCCD1",
+                    "Status": { "State": "Enabled", "Health": null }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage?$expand=.($levels=1)": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Storage/RAID_Slot11",
+                    "Id": "RAID_Slot11",
+                    "Name": "ThinkSystem RAID 930-16i 4GB Flash",
+                    "Status": { "State": "Enabled", "Health": "OK" },
+                    "StorageControllers": [
+                        {
+                            "@odata.id": "/redfish/v1/Systems/1/Storage/RAID_Slot11#/StorageControllers/0",
+                            "MemberId": "0",
+                            "Name": "ThinkSystem RAID 930-16i 4GB Flash",
+                            "Manufacturer": "Lenovo",
+                            "Model": "RAID 930-16i",
+                            "SerialNumber": "SYNXCCRAID1",
+                            "FirmwareVersion": "51.22.0-4612",
+                            "SpeedGbps": 12,
+                            "Status": { "State": "Enabled", "Health": "OK" }
+                        }
+                    ],
+                    "Volumes": { "@odata.id": "/redfish/v1/Systems/1/Storage/RAID_Slot11/Volumes" },
+                    "Drives": [
+                        { "@odata.id": "/redfish/v1/Systems/1/Storage/RAID_Slot11/Drives/Disk.0" }
+                    ]
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage/RAID_Slot11/Volumes?$expand=.($levels=1)": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage/RAID_Slot11/Volumes",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Storage/RAID_Slot11/Volumes/Volume_1",
+                    "Id": "Volume_1",
+                    "Name": "Data_RAID5",
+                    "RAIDType": "RAID5",
+                    "CapacityBytes": 2061584302080,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage/RAID_Slot11/Drives/Disk.0": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage/RAID_Slot11/Drives/Disk.0",
+            "Id": "Disk.0",
+            "Name": "Disk 0",
+            "Manufacturer": "Micron",
+            "Model": "MTFDDAK960TDN",
+            "SerialNumber": "SYNXCCSSD0",
+            "Revision": "D1MU004",
+            "Protocol": "SATA",
+            "MediaType": "SSD",
+            "CapacityBytes": 1030792151040,
+            "NegotiatedSpeedGbs": 6,
+            "PredictedMediaLifeLeftPercent": 99,
+            "FailurePredicted": false,
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Chassis?$expand=.($levels=1)": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1",
+                    "Id": "1",
+                    "ChassisType": "RackMount",
+                    "Manufacturer": "Lenovo",
+                    "Model": "ThinkSystem SR650 -[7X06CTO1WW]-",
+                    "SerialNumber": "SYNXCC001",
+                    "Status": { "State": "Enabled", "Health": "OK" },
+                    "Thermal": { "@odata.id": "/redfish/v1/Chassis/1/Thermal" },
+                    "Power": { "@odata.id": "/redfish/v1/Chassis/1/Power" },
+                    "EnvironmentMetrics": { "@odata.id": "/redfish/v1/Chassis/1/EnvironmentMetrics" }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1/EnvironmentMetrics": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/EnvironmentMetrics",
+            "Id": "EnvironmentMetrics",
+            "PowerWatts": { "Reading": 312 },
+            "EnergykWh": { "Reading": 4095.25 }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Thermal": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Thermal",
+            "Id": "Thermal",
+            "Temperatures": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal#/Temperatures/0",
+                    "MemberId": "0",
+                    "Name": "Ambient Temp",
+                    "PhysicalContext": "Room",
+                    "ReadingCelsius": 22.5,
+                    "UpperThresholdNonCritical": 38,
+                    "UpperThresholdCritical": 43,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal#/Temperatures/1",
+                    "MemberId": "1",
+                    "Name": "CPU 1 Temp",
+                    "PhysicalContext": "CPU",
+                    "ReadingCelsius": 55,
+                    "UpperThresholdNonCritical": 85,
+                    "UpperThresholdCritical": 95,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ],
+            "Fans": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal#/Fans/0",
+                    "MemberId": "0",
+                    "Name": "Fan 1 Front Tach",
+                    "PhysicalContext": "Fan",
+                    "Reading": 5100,
+                    "ReadingUnits": "RPM",
+                    "LowerThresholdCritical": 700,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Power": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Power",
+            "Id": "Power",
+            "Redundancy": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Power#/Redundancy/0",
+                    "MemberId": "0",
+                    "Mode": "N+m",
+                    "MinNumNeeded": 1,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ],
+            "PowerSupplies": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Power#/PowerSupplies/0",
+                    "MemberId": "0",
+                    "Name": "Power Supply 1",
+                    "Manufacturer": "Delta",
+                    "Model": "DPS-750AB-37 C",
+                    "SerialNumber": "SYNXCCPSU1",
+                    "FirmwareVersion": "1.32",
+                    "PowerSupplyType": "AC",
+                    "PowerCapacityWatts": 750,
+                    "LineInputVoltage": 230,
+                    "PowerInputWatts": 158,
+                    "PowerOutputWatts": 145,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Power#/PowerSupplies/1",
+                    "MemberId": "1",
+                    "Name": "Power Supply 2",
+                    "Manufacturer": "Delta",
+                    "Model": "DPS-750AB-37 C",
+                    "SerialNumber": "SYNXCCPSU2",
+                    "FirmwareVersion": "1.32",
+                    "PowerSupplyType": "AC",
+                    "PowerCapacityWatts": 750,
+                    "LineInputVoltage": 230,
+                    "PowerInputWatts": 154,
+                    "PowerOutputWatts": 141,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ]
+        }
+    }
+}

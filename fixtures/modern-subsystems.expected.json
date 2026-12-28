@@ -1,0 +1,288 @@
+{
+    "device": {
+        "vendor": "Supermicro",
+        "model": "SYS-621U-TN12R (X13)",
+        "serial": "SYNSMX1301",
+        "firmware": "01.03.09",
+        "name": "node04.lab.invalid"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc-1",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "Supermicro BMC",
+                "Generation": "X13",
+                "Firmware": "01.03.09",
+                "Model": "ASPEED AST2600"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system-1",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "Supermicro",
+                "Model": "SYS-621U-TN12R (X13)",
+                "Serial number": "SYNSMX1301",
+                "BIOS version": "1.5a",
+                "Power state": "On"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-1-1",
+            "label": "Processor 1",
+            "health": "ok",
+            "details": {
+                "Socket": "CPU1",
+                "Manufacturer": "Intel(R) Corporation",
+                "Model": "Intel(R) Xeon(R) Gold 6430",
+                "Architecture": "x86",
+                "Cores": 32,
+                "Threads": 64,
+                "Max speed (MHz)": 3400
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-1-dimma1",
+            "label": "Memory module 1",
+            "health": "ok",
+            "details": {
+                "Slot": "P1-DIMMA1",
+                "Capacity (GiB)": 64,
+                "Type": "DDR5",
+                "Speed (MHz)": 4800,
+                "Manufacturer": "Micron",
+                "Part number": "MTC40F2046S1RC48BA1",
+                "Serial number": "SYNSMDDR51"
+            },
+            "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "raid-1-nvmessd-0",
+            "label": "Storage controller 1",
+            "health": "ok",
+            "details": {
+                "Name": "Onboard NVMe Controller",
+                "Manufacturer": "Supermicro",
+                "Model": "PCIe Gen4 NVMe",
+                "Firmware": "2.0.1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-nvmessd-nvme0",
+            "label": "Drive 1",
+            "health": "ok",
+            "details": {
+                "Name": "NVMe Bay 0",
+                "Manufacturer": "Samsung",
+                "Model": "MZQL21T9HCJR-00A07",
+                "Serial number": "SYNSMNVME0",
+                "Firmware": "GDC5602Q",
+                "Protocol": "NVMe",
+                "Media type": "SSD",
+                "Capacity (GiB)": 1920,
+                "Predicted life left (%)": 100,
+                "Failure predicted": false
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1-fan1",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "FAN1",
+                "Location": "Fan",
+                "Model": "FAN-0181L4",
+                "Serial number": "SYNSMFAN1",
+                "Lower warning": 1200,
+                "Lower critical": 800
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1-fan2",
+            "label": "Fan 2",
+            "health": "ok",
+            "details": {
+                "Sensor": "FAN2",
+                "Location": "Fan"
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-1-inlettemp",
+            "label": "Inlet temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Inlet",
+                "Location": "Intake",
+                "Upper warning (°C)": 38,
+                "Upper critical (°C)": 43,
+                "Upper fatal (°C)": 48,
+                "Lower warning (°C)": 5
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-1-cpu1temp",
+            "label": "CPU 1 temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU1 Temp",
+                "Location": "CPU",
+                "Upper warning (°C)": 88,
+                "Upper critical (°C)": 95
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-redundancy-1-0",
+            "label": "Power redundancy",
+            "health": "ok",
+            "details": {
+                "Redundancy mode": "NPlusM",
+                "Minimum needed": 1
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1-psu1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Name": "PSU 1",
+                "Manufacturer": "Supermicro",
+                "Model": "PWS-1K23A-1R",
+                "Serial number": "SYNSMPSU1",
+                "Firmware": "1.4",
+                "Input type": "AC",
+                "Capacity (W)": 1200,
+                "Input voltage (V)": 231,
+                "Input power (W)": 146,
+                "DC output power (W)": 133
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1-psu2",
+            "label": "Power supply 2",
+            "health": "ok",
+            "details": {
+                "Name": "PSU 2",
+                "Manufacturer": "Supermicro",
+                "Model": "PWS-1K23A-1R",
+                "Serial number": "SYNSMPSU2",
+                "Firmware": "1.4",
+                "Input type": "AC",
+                "Capacity (W)": 1200,
+                "Input voltage (V)": 231,
+                "Input power (W)": 142.5,
+                "DC output power (W)": 129.5
+            },
+            "problem": null
+        }
+    ],
+    "metrics": [
+        {
+            "key": "disk-nvmessd-nvme0.life_left",
+            "label": "Drive 1 life left",
+            "value": 100,
+            "unit": "percent",
+            "component": "disk-nvmessd-nvme0"
+        },
+        {
+            "key": "fan-1-fan1.rpm",
+            "label": "Fan 1",
+            "value": 6100,
+            "unit": "rpm",
+            "component": "fan-1-fan1"
+        },
+        {
+            "key": "fan-1-fan2.percent",
+            "label": "Fan 2",
+            "value": 52,
+            "unit": "percent",
+            "component": "fan-1-fan2"
+        },
+        {
+            "key": "temp-1-inlettemp.celsius",
+            "label": "Inlet temperature",
+            "value": 21.5,
+            "unit": "celsius",
+            "component": "temp-1-inlettemp"
+        },
+        {
+            "key": "temp-1-cpu1temp.celsius",
+            "label": "CPU 1 temperature",
+            "value": 54,
+            "unit": "celsius",
+            "component": "temp-1-cpu1temp"
+        },
+        {
+            "key": "psu-1-psu1.input_watts",
+            "label": "Power supply 1 input power",
+            "value": 146,
+            "unit": "watt",
+            "component": "psu-1-psu1"
+        },
+        {
+            "key": "psu-1-psu1.dc_output_watts",
+            "label": "Power supply 1 DC output power",
+            "value": 133,
+            "unit": "watt",
+            "component": "psu-1-psu1"
+        },
+        {
+            "key": "psu-1-psu2.input_watts",
+            "label": "Power supply 2 input power",
+            "value": 142.5,
+            "unit": "watt",
+            "component": "psu-1-psu2"
+        },
+        {
+            "key": "psu-1-psu2.dc_output_watts",
+            "label": "Power supply 2 DC output power",
+            "value": 129.5,
+            "unit": "watt",
+            "component": "psu-1-psu2"
+        },
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 288.5,
+            "unit": "watt",
+            "component": null
+        },
+        {
+            "key": "energy.consumed_kwh",
+            "label": "Energy consumed",
+            "value": 912.4,
+            "unit": "kwh",
+            "component": null
+        }
+    ],
+    "state": {
+        "readings": 1,
+        "main_chassis": "1"
+    }
+}

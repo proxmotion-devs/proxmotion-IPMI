@@ -1,0 +1,286 @@
+{
+    "GET /redfish/v1": {
+        "json": {
+            "@odata.id": "/redfish/v1",
+            "RedfishVersion": "1.14.0",
+            "Managers": { "@odata.id": "/redfish/v1/Managers" },
+            "Systems": { "@odata.id": "/redfish/v1/Systems" },
+            "Chassis": { "@odata.id": "/redfish/v1/Chassis" }
+        }
+    },
+    "GET /redfish/v1/Managers": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Managers/bmc" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Managers/bmc": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/bmc",
+            "Id": "bmc",
+            "FirmwareVersion": "2.4.0",
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Systems": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/sys" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/sys": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys",
+            "Id": "sys",
+            "Manufacturer": "GenericVendor",
+            "Model": "Server 2U-R",
+            "SerialNumber": "SYNFAIL01",
+            "BiosVersion": "1.14",
+            "PowerState": "On",
+            "Status": { "State": "Enabled", "Health": "Critical" },
+            "Processors": { "@odata.id": "/redfish/v1/Systems/sys/Processors" },
+            "Memory": { "@odata.id": "/redfish/v1/Systems/sys/Memory" },
+            "Storage": { "@odata.id": "/redfish/v1/Systems/sys/Storage" }
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Processors": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Processors",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/sys/Processors/CPU1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Processors/CPU1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Processors/CPU1",
+            "Id": "CPU1",
+            "Socket": "CPU 1",
+            "Manufacturer": "AMD",
+            "Model": "AMD EPYC 7443P 24-Core Processor",
+            "ProcessorArchitecture": "x86",
+            "TotalCores": 24,
+            "TotalThreads": 48,
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Memory": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Memory",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/sys/Memory/DIMM1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Memory/DIMM1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Memory/DIMM1",
+            "Id": "DIMM1",
+            "DeviceLocator": "DIMM_A1",
+            "CapacityMiB": 32768,
+            "MemoryDeviceType": "DDR4",
+            "OperatingSpeedMhz": 3200,
+            "Manufacturer": "Samsung",
+            "SerialNumber": "SYNFAILDIMM1",
+            "Status": { "State": "Enabled", "Health": "Warning" }
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Storage": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Storage",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Storage/RAID0": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0",
+            "Id": "RAID0",
+            "Name": "Hardware RAID",
+            "StorageControllers": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0#/StorageControllers/0",
+                    "MemberId": "0",
+                    "Name": "Hardware RAID",
+                    "Model": "MegaRAID 9560-8i",
+                    "SerialNumber": "SYNFAILRAID1",
+                    "FirmwareVersion": "52.26.0-4910",
+                    "Status": { "State": "Enabled", "Health": "Warning" }
+                }
+            ],
+            "Volumes": { "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Volumes" },
+            "Drives": [
+                { "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Drives/Disk0" },
+                { "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Drives/Disk1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Storage/RAID0/Volumes": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Volumes",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Volumes/Vol0" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Storage/RAID0/Volumes/Vol0": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Volumes/Vol0",
+            "Id": "Vol0",
+            "Name": "Array0",
+            "RAIDType": "RAID5",
+            "CapacityBytes": 1073741824000,
+            "Status": { "State": "Enabled", "Health": "Warning" }
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Storage/RAID0/Drives/Disk0": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Drives/Disk0",
+            "Id": "Disk0",
+            "Name": "Slot 0",
+            "Model": "Enterprise SSD 500G",
+            "SerialNumber": "SYNFAILD0",
+            "Protocol": "SAS",
+            "MediaType": "SSD",
+            "CapacityBytes": 536870912000,
+            "PredictedMediaLifeLeftPercent": 4,
+            "FailurePredicted": true,
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Systems/sys/Storage/RAID0/Drives/Disk1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/sys/Storage/RAID0/Drives/Disk1",
+            "Id": "Disk1",
+            "Name": "Slot 1",
+            "Model": "Enterprise SSD 500G",
+            "SerialNumber": "SYNFAILD1",
+            "Protocol": "SAS",
+            "MediaType": "SSD",
+            "CapacityBytes": 536870912000,
+            "FailurePredicted": true,
+            "Status": { "State": "UnavailableOffline", "Health": "Critical" }
+        }
+    },
+    "GET /redfish/v1/Chassis": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Chassis/ch" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/ch": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/ch",
+            "Id": "ch",
+            "ChassisType": "RackMount",
+            "Manufacturer": "GenericVendor",
+            "Model": "Server 2U-R",
+            "SerialNumber": "SYNFAIL01",
+            "Status": { "State": "Enabled", "Health": "Critical" },
+            "Thermal": { "@odata.id": "/redfish/v1/Chassis/ch/Thermal" },
+            "Power": { "@odata.id": "/redfish/v1/Chassis/ch/Power" }
+        }
+    },
+    "GET /redfish/v1/Chassis/ch/Thermal": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/ch/Thermal",
+            "Id": "Thermal",
+            "Temperatures": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Thermal#/Temperatures/0",
+                    "MemberId": "0",
+                    "Name": "Inlet",
+                    "PhysicalContext": "Intake",
+                    "ReadingCelsius": 40,
+                    "UpperThresholdNonCritical": 38,
+                    "UpperThresholdCritical": 45,
+                    "Status": { "State": "Enabled", "Health": "Warning" }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Thermal#/Temperatures/1",
+                    "MemberId": "1",
+                    "Name": "CPU 1",
+                    "PhysicalContext": "CPU",
+                    "ReadingCelsius": 96.5,
+                    "UpperThresholdNonCritical": 88,
+                    "UpperThresholdCritical": 93,
+                    "Status": { "State": "Enabled", "Health": "Critical" }
+                }
+            ],
+            "Fans": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Thermal#/Fans/0",
+                    "MemberId": "0",
+                    "Name": "Fan 1",
+                    "Reading": 7200,
+                    "ReadingUnits": "RPM",
+                    "LowerThresholdCritical": 800,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Thermal#/Fans/1",
+                    "MemberId": "1",
+                    "Name": "Fan 2",
+                    "Reading": 0,
+                    "ReadingUnits": "RPM",
+                    "LowerThresholdCritical": 800,
+                    "Status": { "State": "Enabled", "Health": "Critical" }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/ch/Power": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/ch/Power",
+            "Id": "Power",
+            "PowerControl": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Power#/PowerControl/0",
+                    "MemberId": "0",
+                    "PowerConsumedWatts": 210,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ],
+            "Redundancy": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Power#/Redundancy/0",
+                    "MemberId": "0",
+                    "Mode": "Failover",
+                    "MinNumNeeded": 1,
+                    "Status": { "State": "Disabled", "Health": "Critical" }
+                }
+            ],
+            "PowerSupplies": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Power#/PowerSupplies/0",
+                    "MemberId": "PSU1",
+                    "Name": "PSU 1",
+                    "SerialNumber": "SYNFAILPSU1",
+                    "PowerSupplyType": "AC",
+                    "PowerCapacityWatts": 750,
+                    "LineInputVoltage": 230,
+                    "PowerInputWatts": 210,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/ch/Power#/PowerSupplies/1",
+                    "MemberId": "PSU2",
+                    "Name": "PSU 2",
+                    "SerialNumber": "SYNFAILPSU2",
+                    "PowerSupplyType": "AC",
+                    "PowerCapacityWatts": 750,
+                    "LineInputVoltage": 0,
+                    "PowerInputWatts": 0,
+                    "Status": { "State": "UnavailableOffline", "Health": "Critical" }
+                }
+            ]
+        }
+    }
+}

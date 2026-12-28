@@ -1,0 +1,281 @@
+{
+    "device": {
+        "vendor": "Lenovo",
+        "model": "ThinkSystem SR650 -[7X06CTO1WW]-",
+        "serial": "SYNXCC001",
+        "firmware": "CDI396O",
+        "name": "node03.lab.invalid"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc-1",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "Lenovo XCC",
+                "Generation": "XCC",
+                "Firmware": "CDI396O",
+                "Model": "XClarity Controller"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system-1",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "Lenovo",
+                "Model": "ThinkSystem SR650 -[7X06CTO1WW]-",
+                "Serial number": "SYNXCC001",
+                "Part number": "7X06CTO1WW",
+                "BIOS version": "IVE182E-3.50",
+                "Power state": "On"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-1-1",
+            "label": "Processor 1",
+            "health": "ok",
+            "details": {
+                "Socket": "CPU 1",
+                "Manufacturer": "Intel(R) Corporation",
+                "Model": "Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz",
+                "Architecture": "x86",
+                "Cores": 16,
+                "Threads": 32,
+                "Max speed (MHz)": 3900
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-1-1",
+            "label": "Memory module 1",
+            "health": "unknown",
+            "details": {
+                "Slot": "DIMM 1",
+                "Capacity (GiB)": 32,
+                "Type": "DDR4",
+                "Speed (MHz)": 2666,
+                "Manufacturer": "SK Hynix",
+                "Part number": "HMA84GR7CJR4N-VK",
+                "Serial number": "SYNXCCD1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "raid-1-raid-slot11-0",
+            "label": "Storage controller 1",
+            "health": "ok",
+            "details": {
+                "Name": "ThinkSystem RAID 930-16i 4GB Flash",
+                "Manufacturer": "Lenovo",
+                "Model": "RAID 930-16i",
+                "Serial number": "SYNXCCRAID1",
+                "Firmware": "51.22.0-4612",
+                "Speed (Gbit/s)": 12
+            },
+            "problem": null
+        },
+        {
+            "kind": "volume",
+            "id": "volume-raid-slot11-volume-1",
+            "label": "Volume 1",
+            "health": "ok",
+            "details": {
+                "Name": "Data_RAID5",
+                "RAID level": "RAID5",
+                "Capacity (GiB)": 1920
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid-slot11-disk-0",
+            "label": "Drive 1",
+            "health": "ok",
+            "details": {
+                "Name": "Disk 0",
+                "Manufacturer": "Micron",
+                "Model": "MTFDDAK960TDN",
+                "Serial number": "SYNXCCSSD0",
+                "Firmware": "D1MU004",
+                "Protocol": "SATA",
+                "Media type": "SSD",
+                "Capacity (GiB)": 960,
+                "Negotiated speed (Gbit/s)": 6,
+                "Predicted life left (%)": 99,
+                "Failure predicted": false
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-1-ambient-temp",
+            "label": "Ambient temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "Ambient Temp",
+                "Location": "Room",
+                "Upper warning (°C)": 38,
+                "Upper critical (°C)": 43
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-1-cpu-1-temp",
+            "label": "CPU 1 temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU 1 Temp",
+                "Location": "CPU",
+                "Upper warning (°C)": 85,
+                "Upper critical (°C)": 95
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1-fan-1-front-tach",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 1 Front Tach",
+                "Location": "Fan",
+                "Lower critical": 700
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-redundancy-1-0",
+            "label": "Power redundancy",
+            "health": "ok",
+            "details": {
+                "Redundancy mode": "N+m",
+                "Minimum needed": 1
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1-0",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Name": "Power Supply 1",
+                "Manufacturer": "Delta",
+                "Model": "DPS-750AB-37 C",
+                "Serial number": "SYNXCCPSU1",
+                "Firmware": "1.32",
+                "Input type": "AC",
+                "Capacity (W)": 750,
+                "Input voltage (V)": 230,
+                "Input power (W)": 158,
+                "DC output power (W)": 145
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1-1",
+            "label": "Power supply 2",
+            "health": "ok",
+            "details": {
+                "Name": "Power Supply 2",
+                "Manufacturer": "Delta",
+                "Model": "DPS-750AB-37 C",
+                "Serial number": "SYNXCCPSU2",
+                "Firmware": "1.32",
+                "Input type": "AC",
+                "Capacity (W)": 750,
+                "Input voltage (V)": 230,
+                "Input power (W)": 154,
+                "DC output power (W)": 141
+            },
+            "problem": null
+        }
+    ],
+    "metrics": [
+        {
+            "key": "disk-raid-slot11-disk-0.life_left",
+            "label": "Drive 1 life left",
+            "value": 99,
+            "unit": "percent",
+            "component": "disk-raid-slot11-disk-0"
+        },
+        {
+            "key": "temp-1-ambient-temp.celsius",
+            "label": "Ambient temperature",
+            "value": 22.5,
+            "unit": "celsius",
+            "component": "temp-1-ambient-temp"
+        },
+        {
+            "key": "temp-1-cpu-1-temp.celsius",
+            "label": "CPU 1 temperature",
+            "value": 55,
+            "unit": "celsius",
+            "component": "temp-1-cpu-1-temp"
+        },
+        {
+            "key": "fan-1-fan-1-front-tach.rpm",
+            "label": "Fan 1",
+            "value": 5100,
+            "unit": "rpm",
+            "component": "fan-1-fan-1-front-tach"
+        },
+        {
+            "key": "psu-1-0.input_watts",
+            "label": "Power supply 1 input power",
+            "value": 158,
+            "unit": "watt",
+            "component": "psu-1-0"
+        },
+        {
+            "key": "psu-1-0.dc_output_watts",
+            "label": "Power supply 1 DC output power",
+            "value": 145,
+            "unit": "watt",
+            "component": "psu-1-0"
+        },
+        {
+            "key": "psu-1-1.input_watts",
+            "label": "Power supply 2 input power",
+            "value": 154,
+            "unit": "watt",
+            "component": "psu-1-1"
+        },
+        {
+            "key": "psu-1-1.dc_output_watts",
+            "label": "Power supply 2 DC output power",
+            "value": 141,
+            "unit": "watt",
+            "component": "psu-1-1"
+        },
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 312,
+            "unit": "watt",
+            "component": null
+        },
+        {
+            "key": "energy.consumed_kwh",
+            "label": "Energy consumed",
+            "value": 4095.25,
+            "unit": "kwh",
+            "component": null
+        }
+    ],
+    "state": {
+        "readings": 1,
+        "main_chassis": "1"
+    }
+}

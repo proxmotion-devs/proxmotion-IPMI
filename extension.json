@@ -1,0 +1,33 @@
+{
+    "format": 1,
+    "id": "hardware-monitor",
+    "name": "Hardware monitor (Redfish)",
+    "version": "0.1.0",
+    "publisher": "proxmotion-devs",
+    "api": "1.0",
+    "namespace": "Proxmotion\\HardwareMonitor",
+    "description": {
+        "en": "Read-only hardware, sensor, storage and energy monitoring for server management controllers (BMC) over Redfish.",
+        "tr": "Sunucu yönetim denetleyicileri (BMC) için Redfish üzerinden salt okunur donanım, sensör, depolama ve enerji izleme."
+    },
+    "category": "hardware",
+    "notes": {
+        "en": "Initial Redfish hardware monitoring extension covering inventory, thermal sensors, power supplies, input power, cumulative energy and storage.",
+        "tr": "Envanter, sıcaklık ve fan sensörleri, güç kaynakları, giriş gücü, toplam enerji ve depolama izlemeyi kapsayan ilk Redfish donanım izleme eklentisi."
+    },
+    "panel": ">=1.1.0 <2.0.0",
+    "dependencies": {},
+    "connection": {
+        "scheme": "https",
+        "port": 443,
+        "auth": "basic"
+    },
+    "requests": [
+        "GET /redfish/v1",
+        "GET /redfish/v1/*",
+        "GET /redfish/v1/*?$expand=*"
+    ],
+    "settings": [],
+    "interval_seconds": 300,
+    "timeout_seconds": 180
+}
