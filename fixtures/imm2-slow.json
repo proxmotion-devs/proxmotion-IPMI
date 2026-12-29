@@ -1,0 +1,216 @@
+{
+    "GET /designs/imm/index.php": {
+        "status": 200,
+        "headers": {
+            "content-type": "text/html"
+        },
+        "body": "<html><head><title>Integrated Management Module II</title><script src=\"/designs/imm/js/login.js\"></script></head></html>"
+    },
+    "POST /data/login": {
+        "headers": {
+            "content-type": "text/json",
+            "set-cookie": "_appwebSessionId_=synthetic1; path=/; httponly; secure"
+        },
+        "json": {
+            "status": "ok",
+            "authResult": "0",
+            "forwardUrl": "index-console.php",
+            "errorMsg": "",
+            "token2_name": "ST2",
+            "token2_value": "synthetic2"
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_status_hardware.php": {
+        "json": {
+            "items": [
+                {
+                    "hardware_health": [
+                        {
+                            "id": 1,
+                            "type": "Cooling Devices",
+                            "status": "Normal",
+                            "count": 8
+                        },
+                        {
+                            "id": 2,
+                            "type": "Power Modules",
+                            "status": "Normal",
+                            "count": 16
+                        },
+                        {
+                            "id": 3,
+                            "type": "Disks",
+                            "status": "Normal",
+                            "count": 2
+                        },
+                        {
+                            "id": 4,
+                            "type": "Processors",
+                            "status": "Normal",
+                            "count": 6
+                        },
+                        {
+                            "id": 5,
+                            "type": "Memory",
+                            "status": "Normal",
+                            "count": 55
+                        },
+                        {
+                            "id": 6,
+                            "type": "System",
+                            "status": "Normal",
+                            "count": 1
+                        },
+                        {
+                            "id": 7,
+                            "type": "Adapters",
+                            "status": "Normal",
+                            "count": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/power-allocation.php": {
+        "json": {
+            "items": [
+                {
+                    "power_meter_status": 0,
+                    "power_meter_accuracy": 5,
+                    "total_dc_power_available": 900,
+                    "power_allocated": 500,
+                    "power_available": 900,
+                    "total_ac_power_in_use": 174,
+                    "total_dc_power_in_use": 141,
+                    "thermal_output": 481,
+                    "consumptionCPU": 62,
+                    "consumptionMemory": 42,
+                    "consumptionCooling": 0,
+                    "consumptionOther": 37,
+                    "consumptionRemaining": 359
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_props_environ_tmp.php": {
+        "unreachable": "The device did not answer."
+    },
+    "GET /designs/imm/dataproviders/imm_cooling.php": {
+        "json": {
+            "items": [
+                {
+                    "cooling": [
+                        {
+                            "cooling.name": 0,
+                            "cooling.fan": "Fan 1A Tach",
+                            "cooling.speed_rpm": 4514,
+                            "cooling.speed_percent": 47,
+                            "cooling.status": "Normal",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 64
+                        },
+                        {
+                            "cooling.name": 1,
+                            "cooling.fan": "Fan 1B Tach",
+                            "cooling.speed_rpm": 3840,
+                            "cooling.speed_percent": 47,
+                            "cooling.status": "Normal",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 65
+                        },
+                        {
+                            "cooling.name": 2,
+                            "cooling.fan": "Fan 2A Tach",
+                            "cooling.speed_rpm": 4810,
+                            "cooling.speed_percent": 50,
+                            "cooling.status": "Normal",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 66
+                        },
+                        {
+                            "cooling.name": 3,
+                            "cooling.fan": "Fan 2B Tach",
+                            "cooling.speed_rpm": 0,
+                            "cooling.speed_percent": 0,
+                            "cooling.status": "Critical",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 67
+                        }
+                    ],
+                    "cooling_events": []
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_power_supplies.php": {
+        "json": {
+            "items": [
+                {
+                    "power": [
+                        {
+                            "power.name": 0,
+                            "power.status": "Normal",
+                            "power.rated_power": 0,
+                            "power.part_number": "Unknown",
+                            "power.fru_number": "Unknown",
+                            "power.serial_number": "Unknown",
+                            "power.serial_number_prefix": "Unknown",
+                            "power.manuf_id": "Unknown",
+                            "power.on_duration": 100,
+                            "power.power_cycles": 5,
+                            "power.power_errors": 0,
+                            "power.health_message": ""
+                        },
+                        {
+                            "power.name": 1,
+                            "power.status": "Normal",
+                            "power.rated_power": 750,
+                            "power.part_number": "00EX001",
+                            "power.fru_number": "00EX001",
+                            "power.serial_number": "EXAMPLE1",
+                            "power.serial_number_prefix": "Unknown",
+                            "power.manuf_id": "ACME",
+                            "power.on_duration": 100,
+                            "power.power_cycles": 5,
+                            "power.power_errors": 0,
+                            "power.health_message": ""
+                        },
+                        {
+                            "power.name": 2,
+                            "power.status": "Normal",
+                            "power.rated_power": 750,
+                            "power.part_number": "00EX001",
+                            "power.fru_number": "00EX001",
+                            "power.serial_number": "EXAMPLE2",
+                            "power.serial_number_prefix": "Unknown",
+                            "power.manuf_id": "ACME",
+                            "power.on_duration": 100,
+                            "power.power_cycles": 5,
+                            "power.power_errors": 0,
+                            "power.health_message": ""
+                        }
+                    ],
+                    "power_events": [],
+                    "power_errors": []
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/raid_alldevices.php": {
+        "unreachable": "The device did not answer."
+    },
+    "GET /data/logout": {
+        "json": {
+            "status": "ok"
+        }
+    }
+}

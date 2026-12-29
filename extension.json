@@ -2,18 +2,18 @@
     "format": 1,
     "id": "hardware-monitor",
     "name": "Hardware monitor",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "publisher": "proxmotion-devs",
     "api": "1.0",
     "namespace": "Proxmotion\\HardwareMonitor",
     "description": {
-        "en": "Read-only hardware, sensor, storage and energy monitoring for server management controllers (BMC) over Redfish, and of hardware health on IBM IMM2.",
-        "tr": "Sunucu yönetim denetleyicileri (BMC) için Redfish üzerinden salt okunur donanım, sensör, depolama ve enerji izleme; IBM IMM2'de donanım sağlığı."
+        "en": "Read-only hardware, sensor, storage and energy monitoring for server management controllers (BMC) over Redfish, and of health, power, temperatures and fans on IBM IMM2.",
+        "tr": "Sunucu yönetim denetleyicileri (BMC) için Redfish üzerinden salt okunur donanım, sensör, depolama ve enerji izleme; IBM IMM2'de sağlık, güç, sıcaklık ve fanlar."
     },
     "category": "hardware",
     "notes": {
-        "en": "Shows the newest entries of the hardware log of the controller (SEL or IML) and whether the fans still have a spare. It asks for one more request: later pages of a long list. The log needs panel 1.1.0-beta.22 or newer.",
-        "tr": "Denetleyicinin donanım günlüğündeki (SEL veya IML) en yeni kayıtları ve fanların hâlâ yedeği olup olmadığını gösterir. Bir yeni istek ister: uzun listelerin sonraki sayfaları. Günlük için panel 1.1.0-beta.22 veya yenisi gerekir."
+        "en": "IBM IMM2: shows the power drawn, so its energy and cost are counted, the temperatures with their limits, the fan speeds and each power supply. It asks for four more requests, all of them pages of the IMM2 that are only read. The temperatures need panel 1.1.0 or newer.",
+        "tr": "IBM IMM2: çekilen gücü (böylece enerjisi ve maliyeti hesaplanır), sınırlarıyla sıcaklıkları, fan hızlarını ve her güç kaynağını gösterir. Dört yeni istek ister; hepsi IMM2'nin yalnızca okunan sayfalarıdır. Sıcaklıklar için panel 1.1.0 veya yenisi gerekir."
     },
     "panel": ">=1.1.0 <2.0.0",
     "dependencies": {},
@@ -30,6 +30,10 @@
         "GET /designs/imm/index.php",
         "POST /data/login",
         "GET /designs/imm/dataproviders/imm_status_hardware.php",
+        "GET /designs/imm/dataproviders/power-allocation.php",
+        "GET /designs/imm/dataproviders/imm_props_environ_tmp.php",
+        "GET /designs/imm/dataproviders/imm_cooling.php",
+        "GET /designs/imm/dataproviders/imm_power_supplies.php",
         "GET /designs/imm/dataproviders/raid_alldevices.php",
         "GET /data/logout"
     ],

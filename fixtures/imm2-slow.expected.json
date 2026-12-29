@@ -1,0 +1,214 @@
+{
+    "device": {
+        "vendor": "IBM"
+    },
+    "metrics": [
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 174,
+            "unit": "watt",
+            "component": null
+        },
+        {
+            "key": "power.dc_output_watts",
+            "label": "DC output power",
+            "value": 141,
+            "unit": "watt",
+            "component": null
+        },
+        {
+            "key": "fan-fan-1a-tach.rpm",
+            "label": "Fan 1",
+            "value": 4514,
+            "unit": "rpm",
+            "component": "fan-fan-1a-tach"
+        },
+        {
+            "key": "fan-fan-1b-tach.rpm",
+            "label": "Fan 2",
+            "value": 3840,
+            "unit": "rpm",
+            "component": "fan-fan-1b-tach"
+        },
+        {
+            "key": "fan-fan-2a-tach.rpm",
+            "label": "Fan 3",
+            "value": 4810,
+            "unit": "rpm",
+            "component": "fan-fan-2a-tach"
+        },
+        {
+            "key": "fan-fan-2b-tach.rpm",
+            "label": "Fan 4",
+            "value": 0,
+            "unit": "rpm",
+            "component": "fan-fan-2b-tach"
+        }
+    ],
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "IBM IMM2"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "imm2-cooling-devices",
+            "label": "Cooling",
+            "health": "ok",
+            "details": {
+                "Name": "Cooling Devices",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "imm2-power-modules",
+            "label": "Power modules",
+            "health": "ok",
+            "details": {
+                "Name": "Power Modules",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "imm2-disks",
+            "label": "Disks",
+            "health": "ok",
+            "details": {
+                "Name": "Disks",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "imm2-processors",
+            "label": "Processors",
+            "health": "ok",
+            "details": {
+                "Name": "Processors",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "imm2-memory",
+            "label": "Memory",
+            "health": "ok",
+            "details": {
+                "Name": "Memory",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "imm2-system",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Name": "System",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "other",
+            "id": "imm2-adapters",
+            "label": "Adapters",
+            "health": "ok",
+            "details": {
+                "Name": "Adapters",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-1a-tach",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 1A Tach"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-1b-tach",
+            "label": "Fan 2",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 1B Tach"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-2a-tach",
+            "label": "Fan 3",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 2A Tach"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-2b-tach",
+            "label": "Fan 4",
+            "health": "critical",
+            "details": {
+                "Sensor": "Fan 2B Tach"
+            },
+            "problem": "The fan has failed or crossed a critical threshold."
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "ACME",
+                "Part number": "00EX001",
+                "Serial number": "EXAMPLE1",
+                "Capacity (W)": 750
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-2",
+            "label": "Power supply 2",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "ACME",
+                "Part number": "00EX001",
+                "Serial number": "EXAMPLE2",
+                "Capacity (W)": 750
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "unknown",
+            "details": [],
+            "problem": "Some parts did not answer or were beyond the limits of one reading. What is missing here may still exist."
+        }
+    ],
+    "state": [],
+    "events": null
+}
