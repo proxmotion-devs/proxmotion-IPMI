@@ -5,11 +5,19 @@
             "RedfishVersion": "1.13.1",
             "Product": "Integrated Dell Remote Access Controller",
             "Vendor": "Dell",
-            "Managers": { "@odata.id": "/redfish/v1/Managers" },
-            "Systems": { "@odata.id": "/redfish/v1/Systems" },
-            "Chassis": { "@odata.id": "/redfish/v1/Chassis" },
+            "Managers": {
+                "@odata.id": "/redfish/v1/Managers"
+            },
+            "Systems": {
+                "@odata.id": "/redfish/v1/Systems"
+            },
+            "Chassis": {
+                "@odata.id": "/redfish/v1/Chassis"
+            },
             "Oem": {
-                "Dell": { "ServiceTag": "SYNDR901" }
+                "Dell": {
+                    "ServiceTag": "SYNDR901"
+                }
             }
         }
     },
@@ -17,7 +25,9 @@
         "json": {
             "@odata.id": "/redfish/v1/Managers",
             "Members": [
-                { "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1" }
+                {
+                    "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1"
+                }
             ]
         }
     },
@@ -28,14 +38,22 @@
             "Name": "Manager",
             "Model": "14G Monolithic",
             "FirmwareVersion": "7.10.30.00",
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "LogServices": {
+                "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices"
+            }
         }
     },
     "GET /redfish/v1/Systems": {
         "json": {
             "@odata.id": "/redfish/v1/Systems",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1"
+                }
             ]
         }
     },
@@ -50,13 +68,25 @@
             "BiosVersion": "2.21.2",
             "HostName": "node01.lab.invalid",
             "PowerState": "On",
-            "Status": { "State": "Enabled", "Health": "OK", "HealthRollup": "OK" },
-            "Processors": { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors" },
-            "Memory": { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory" },
-            "Storage": { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage" },
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK",
+                "HealthRollup": "OK"
+            },
+            "Processors": {
+                "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors"
+            },
+            "Memory": {
+                "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory"
+            },
+            "Storage": {
+                "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage"
+            },
             "Oem": {
                 "Dell": {
-                    "DellSystem": { "SystemGeneration": "14G Monolithic" }
+                    "DellSystem": {
+                        "SystemGeneration": "14G Monolithic"
+                    }
                 }
             }
         }
@@ -65,8 +95,12 @@
         "json": {
             "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1" },
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+                }
             ]
         }
     },
@@ -81,7 +115,10 @@
             "TotalCores": 20,
             "TotalThreads": 40,
             "MaxSpeedMHz": 3900,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2": {
@@ -95,17 +132,21 @@
             "TotalCores": 20,
             "TotalThreads": 40,
             "MaxSpeedMHz": 3900,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Memory": {
         "json": {
             "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.A1" },
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.B1" },
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.A2" }
-            ]
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.A1"
+                }
+            ],
+            "Members@odata.nextLink": "/redfish/v1/Systems/System.Embedded.1/Memory?$skip=1"
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.A1": {
@@ -120,7 +161,10 @@
             "Manufacturer": "Samsung",
             "PartNumber": "M393A4K40CB2-CVF",
             "SerialNumber": "SYNDIMMA1",
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.B1": {
@@ -135,7 +179,10 @@
             "Manufacturer": "Samsung",
             "PartNumber": "M393A4K40CB2-CVF",
             "SerialNumber": "SYNDIMMB1",
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.A2": {
@@ -143,14 +190,19 @@
             "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.A2",
             "Id": "DIMM.Socket.A2",
             "Name": "DIMM A2",
-            "Status": { "State": "Absent", "Health": null }
+            "Status": {
+                "State": "Absent",
+                "Health": null
+            }
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Storage": {
         "json": {
             "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1"
+                }
             ]
         }
     },
@@ -159,7 +211,10 @@
             "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1",
             "Id": "RAID.Integrated.1-1",
             "Name": "PERC H740P Mini",
-            "Status": { "State": "Enabled", "Health": "OK" },
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
             "StorageControllers": [
                 {
                     "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1#/StorageControllers/0",
@@ -169,13 +224,22 @@
                     "Model": "PERC H740P Mini",
                     "FirmwareVersion": "51.16.0-4076",
                     "SpeedGbps": 12,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ],
-            "Volumes": { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Volumes" },
+            "Volumes": {
+                "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Volumes"
+            },
             "Drives": [
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.0" },
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.1" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.0"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.1"
+                }
             ]
         }
     },
@@ -183,7 +247,9 @@
         "json": {
             "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Volumes",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Volumes/Disk.Virtual.0" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Volumes/Disk.Virtual.0"
+                }
             ]
         }
     },
@@ -194,7 +260,10 @@
             "Name": "Virtual Disk 0",
             "RAIDType": "RAID1",
             "CapacityBytes": 515396075520,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.0": {
@@ -212,7 +281,10 @@
             "NegotiatedSpeedGbs": 6,
             "PredictedMediaLifeLeftPercent": 97,
             "FailurePredicted": false,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.1": {
@@ -230,7 +302,10 @@
             "NegotiatedSpeedGbs": 6,
             "PredictedMediaLifeLeftPercent": null,
             "FailurePredicted": false,
-            "Status": { "State": "Enabled", "Health": "OK" },
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
             "Oem": {
                 "Dell": {
                     "DellPhysicalDisk": {
@@ -244,8 +319,12 @@
         "json": {
             "@odata.id": "/redfish/v1/Chassis",
             "Members": [
-                { "@odata.id": "/redfish/v1/Chassis/System.Embedded.1" },
-                { "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1" }
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1"
+                }
             ]
         }
     },
@@ -257,10 +336,19 @@
             "Manufacturer": "Dell Inc.",
             "Model": "PowerEdge R640",
             "SerialNumber": "SYNDR901",
-            "Status": { "State": "Enabled", "Health": "OK" },
-            "Thermal": { "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal" },
-            "Power": { "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power" },
-            "EnvironmentMetrics": { "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/EnvironmentMetrics" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Thermal": {
+                "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal"
+            },
+            "Power": {
+                "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power"
+            },
+            "EnvironmentMetrics": {
+                "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/EnvironmentMetrics"
+            }
         }
     },
     "GET /redfish/v1/Chassis/System.Embedded.1/EnvironmentMetrics": {
@@ -290,7 +378,10 @@
                     "UpperThresholdCritical": 42,
                     "LowerThresholdNonCritical": 3,
                     "LowerThresholdCritical": -7,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal#/Temperatures/1",
@@ -300,7 +391,10 @@
                     "ReadingCelsius": 36,
                     "UpperThresholdNonCritical": 70,
                     "UpperThresholdCritical": 75,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal#/Temperatures/2",
@@ -310,7 +404,10 @@
                     "ReadingCelsius": 58,
                     "UpperThresholdNonCritical": 90,
                     "UpperThresholdCritical": 95,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal#/Temperatures/3",
@@ -320,7 +417,10 @@
                     "ReadingCelsius": 60,
                     "UpperThresholdNonCritical": 90,
                     "UpperThresholdCritical": 95,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ],
             "Fans": [
@@ -333,7 +433,10 @@
                     "ReadingUnits": "RPM",
                     "LowerThresholdNonCritical": 840,
                     "LowerThresholdCritical": 600,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal#/Fans/1",
@@ -344,14 +447,32 @@
                     "ReadingUnits": "RPM",
                     "LowerThresholdNonCritical": 840,
                     "LowerThresholdCritical": 600,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal#/Fans/2",
                     "MemberId": "2",
                     "Name": "System Board Fan3A",
                     "Reading": null,
-                    "Status": { "State": "Absent", "Health": null }
+                    "Status": {
+                        "State": "Absent",
+                        "Health": null
+                    }
+                }
+            ],
+            "Redundancy": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal#/Redundancy/0",
+                    "MemberId": "0",
+                    "Mode": "N+m",
+                    "MinNumNeeded": 1,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "Warning"
+                    }
                 }
             ]
         }
@@ -365,7 +486,10 @@
                     "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power#/PowerControl/0",
                     "MemberId": "0",
                     "PowerConsumedWatts": 246,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ],
             "Redundancy": [
@@ -374,7 +498,10 @@
                     "MemberId": "0",
                     "Mode": "Failover",
                     "MinNumNeeded": 1,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ],
             "PowerSupplies": [
@@ -392,7 +519,10 @@
                     "LineInputVoltage": 230,
                     "PowerInputWatts": 126,
                     "PowerOutputWatts": 112,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power#/PowerSupplies/1",
@@ -408,7 +538,10 @@
                     "LineInputVoltage": 230,
                     "PowerInputWatts": 120,
                     "PowerOutputWatts": 106,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ]
         }
@@ -418,16 +551,25 @@
             "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1",
             "Id": "Enclosure.Internal.0-1",
             "ChassisType": "StorageEnclosure",
-            "Status": { "State": "Enabled", "Health": "OK" },
-            "Drives": { "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1/Drives" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Drives": {
+                "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1/Drives"
+            }
         }
     },
     "GET /redfish/v1/Chassis/Enclosure.Internal.0-1/Drives": {
         "json": {
             "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1/Drives",
             "Members": [
-                { "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1/Drives/Bay0" },
-                { "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.1" }
+                {
+                    "@odata.id": "/redfish/v1/Chassis/Enclosure.Internal.0-1/Drives/Bay0"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.1"
+                }
             ]
         }
     },
@@ -443,7 +585,74 @@
             "MediaType": "SSD",
             "CapacityBytes": 515396075520,
             "PredictedMediaLifeLeftPercent": 97,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Managers/iDRAC.Embedded.1/LogServices": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Lclog"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel",
+            "Id": "Sel",
+            "Entries": {
+                "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel/Entries"
+            }
+        }
+    },
+    "GET /redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel/Entries": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel/Entries",
+            "Members@odata.count": 3,
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel/Entries/3",
+                    "Id": "3",
+                    "Created": "2026-12-20T10:15:00-06:00",
+                    "Severity": "Critical",
+                    "Message": "The power input for power supply 2 is lost."
+                },
+                {
+                    "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel/Entries/2",
+                    "Id": "2",
+                    "Created": "2026-12-01T08:00:00-06:00",
+                    "Severity": "OK",
+                    "Message": "The power supplies are redundant."
+                },
+                {
+                    "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1/LogServices/Sel/Entries/1",
+                    "Id": "1",
+                    "Created": "2026-11-30T08:00:00-06:00",
+                    "Severity": "OK",
+                    "Message": "Log cleared."
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Memory?$skip=1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.B1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/DIMM.Socket.A2"
+                }
+            ]
         }
     }
 }

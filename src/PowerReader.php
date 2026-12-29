@@ -35,7 +35,7 @@ final class PowerReader
             $powerSub = $client->get($chassis['PowerSubsystem']);
             if (is_array($powerSub)) {
                 if (is_array($powerSub['PowerSupplyRedundancy'] ?? null) && $powerSub['PowerSupplyRedundancy'] !== []) {
-                    self::readRedundancyList($ctx, $powerSub['PowerSupplyRedundancy'], $chassisScope);
+                    RedundancyReader::read($ctx, 'psu', $powerSub['PowerSupplyRedundancy'], $chassisScope);
                     $foundModernRedundancy = true;
                 }
                 $foundModernPsus = self::readSubsystemPsus($client, $ctx, $powerSub, $chassisScope);
@@ -67,7 +67,7 @@ final class PowerReader
                 }
 
                 if (! $foundModernRedundancy && is_array($power['Redundancy'] ?? null) && $power['Redundancy'] !== []) {
-                    self::readRedundancyList($ctx, $power['Redundancy'], $chassisScope);
+                    RedundancyReader::read($ctx, 'psu', $power['Redundancy'], $chassisScope);
                 }
 
                 if (! $foundModernPsus && is_array($power['PowerSupplies'] ?? null)) {
@@ -195,36 +195,6 @@ final class PowerReader
         if ($compId !== null && $psuDcOutputWatts !== null) {
             $dcLabel = ($index >= 1 && $index <= 8) ? "Power supply {$index} DC output power" : 'Power supply DC output power';
             $ctx->addMetric(IdSlug::metric($compId, 'dc_output_watts'), $dcLabel, $psuDcOutputWatts, 'watt', $compId);
-        }
-    }
-
-    /** @param list<mixed> $items */
-    private static function readRedundancyList(CollectorContext $ctx, array $items, string $chassisScope): void
-    {
-        $valid = array_values(array_filter($items, static fn (mixed $r): bool => is_array($r) && ! Status::isAbsent($r)));
-        $total = count($valid);
-
-        foreach ($valid as $i => $redundancy) {
-            $odata = is_string($redundancy['@odata.id'] ?? null) ? $redundancy['@odata.id'] : null;
-            if ($odata !== null && ! $ctx->markSeen('psu-redundancy', $odata)) {
-                continue;
-            }
-
-            $rawId = Status::stringField($redundancy, 'MemberId') ?? (string) $i;
-            $index = $ctx->nextIndex('psu-redundancy');
-            $label = Labels::singletonOrNumbered('Power redundancy', $index, $total, 8);
-            $health = Status::health($redundancy, true);
-            $mode = Status::stringField($redundancy, 'Mode') ?? Status::stringField($redundancy, 'RedundancyType');
-            $minNeeded = Status::numberField($redundancy, 'MinNumNeeded') ?? Status::numberField($redundancy, 'MinNeededInGroup');
-
-            $ctx->addComponent('psu', IdSlug::component('psu-redundancy', $chassisScope, $rawId), $label, $health, [
-                'Redundancy mode' => $mode,
-                'Minimum needed' => $minNeeded,
-            ], match ($health) {
-                'critical' => 'Power supply redundancy is lost.',
-                'warning' => 'Power supply redundancy is degraded.',
-                default => null,
-            });
         }
     }
 }

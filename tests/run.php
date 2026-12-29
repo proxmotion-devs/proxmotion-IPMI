@@ -205,7 +205,7 @@ function validateManifest(array $manifest, array &$failures): array
         'format' => 1,
         'id' => 'hardware-monitor',
         'name' => 'Hardware monitor',
-        'version' => '0.2.0',
+        'version' => '0.3.0',
         'publisher' => 'proxmotion-devs',
         'api' => '1.0',
         'namespace' => 'Proxmotion\\HardwareMonitor',
@@ -619,7 +619,23 @@ function checkFixtureOutcome(
     compareSection('device', $normalizedExpected['device'] ?? [], $actual['device'], $errors);
     compareListByKey('components', 'id', $normalizedExpected['components'] ?? [], $actual['components'], $errors);
     compareListByKey('metrics', 'key', $normalizedExpected['metrics'] ?? [], $actual['metrics'], $errors);
+    // Panels before 1.1.0-beta.22 have no event log.
+    $hasLog = array_key_exists('events', $outcome['data'] ?? []);
+    $log = $actual['state']['log'] ?? null;
+    unset($actual['state']['log']);
     compareSection('state', $normalizedExpected['state'] ?? [], $actual['state'], $errors);
+    if ($hasLog) {
+        $events = array_map(static fn (array $e): array => [$e['time'], $e['severity'], $e['message']], $outcome['data']['events'] ?? []);
+        if (($outcome['data']['events'] === null) !== ! isset($expected['events'])) {
+            $errors[] = isset($expected['events']) ? 'The event log is missing.' : 'There should be no event log.';
+        }
+        if ($events !== ($expected['events'] ?? [])) {
+            $errors[] = 'Events differ: '.json_encode($events, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        }
+        if (isset($expected['events']) && ($log['entries'] ?? null) !== $events) {
+            $errors[] = 'The event log is not kept for the next reading.';
+        }
+    }
 }
 
 function textLength(string $value): int

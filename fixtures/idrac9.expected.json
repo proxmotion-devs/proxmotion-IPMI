@@ -295,6 +295,17 @@
                 "DC output power (W)": 106
             },
             "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-redundancy-system-embedded-1-0",
+            "label": "Fan redundancy",
+            "health": "warning",
+            "details": {
+                "Redundancy mode": "N+m",
+                "Minimum needed": 1
+            },
+            "problem": "Fan redundancy is degraded."
         }
     ],
     "metrics": [
@@ -400,5 +411,22 @@
     "state": {
         "readings": 1,
         "main_chassis": "System.Embedded.1"
-    }
+    },
+    "events": [
+        [
+            1797783300,
+            "critical",
+            "The power input for power supply 2 is lost."
+        ],
+        [
+            1796133600,
+            "info",
+            "The power supplies are redundant."
+        ],
+        [
+            1796047200,
+            "info",
+            "Log cleared."
+        ]
+    ]
 }

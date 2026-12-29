@@ -29,7 +29,7 @@ final class Extension implements DeviceExtension
         }
 
         $ctx = new CollectorContext(is_string($device->state['main_chassis'] ?? null) ? $device->state['main_chassis'] : null);
-        RedfishReader::read($client, $ctx, $root);
+        RedfishReader::read($client, $ctx, $root, $device);
 
         if ($client->succeededSubrequests() === 0) {
             if ($client->forbiddenSubrequests() > 0) {
@@ -42,6 +42,7 @@ final class Extension implements DeviceExtension
 
         return $ctx->observation->remember([
             'readings' => $previousReadings + 1,
+            ...($ctx->log === null ? [] : ['log' => $ctx->log]),
             ...($ctx->mainChassis === null ? [] : ['main_chassis' => $ctx->mainChassis]),
         ]);
     }

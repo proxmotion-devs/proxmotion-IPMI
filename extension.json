@@ -2,7 +2,7 @@
     "format": 1,
     "id": "hardware-monitor",
     "name": "Hardware monitor",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "publisher": "proxmotion-devs",
     "api": "1.0",
     "namespace": "Proxmotion\\HardwareMonitor",
@@ -12,8 +12,8 @@
     },
     "category": "hardware",
     "notes": {
-        "en": "Reads the hardware health and the disks of IBM IMM2, which has no Redfish, and finds the Redfish service of HPE iLO behind its redirect. It asks for five more requests: the sign-in, two pages and the sign-out of an IMM2. IMM2 needs panel 1.1.0-beta.21 or newer.",
-        "tr": "Redfish sunmayan IBM IMM2 denetleyicilerinin donanım sağlığını ve disklerini okur; HPE iLO'nun yönlendirmesinin ardındaki Redfish hizmetini bulur. Beş yeni istek ister: IMM2'de oturum açma, iki sayfa ve oturumu kapatma. IMM2 için panel 1.1.0-beta.21 veya yenisi gerekir."
+        "en": "Shows the newest entries of the hardware log of the controller (SEL or IML) and whether the fans still have a spare. It asks for one more request: later pages of a long list. The log needs panel 1.1.0-beta.22 or newer.",
+        "tr": "Denetleyicinin donanım günlüğündeki (SEL veya IML) en yeni kayıtları ve fanların hâlâ yedeği olup olmadığını gösterir. Bir yeni istek ister: uzun listelerin sonraki sayfaları. Günlük için panel 1.1.0-beta.22 veya yenisi gerekir."
     },
     "panel": ">=1.1.0 <2.0.0",
     "dependencies": {},
@@ -26,6 +26,7 @@
         "GET /redfish/v1",
         "GET /redfish/v1/*",
         "GET /redfish/v1/*?$expand=*",
+        "GET /redfish/v1/*?$skip=*",
         "GET /designs/imm/index.php",
         "POST /data/login",
         "GET /designs/imm/dataproviders/imm_status_hardware.php",

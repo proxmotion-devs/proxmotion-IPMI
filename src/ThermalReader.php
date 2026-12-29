@@ -12,10 +12,12 @@ final class ThermalReader
         $consumedSensorPaths = [];
         $foundModernFans = false;
         $foundModernTemps = false;
+        $foundRedundancy = false;
 
         if (isset($chassis['ThermalSubsystem'])) {
             $thermalSub = $client->get($chassis['ThermalSubsystem']);
             if (is_array($thermalSub)) {
+                $foundRedundancy = RedundancyReader::read($ctx, 'fan', $thermalSub['FanRedundancy'] ?? null, $chassisScope);
                 $foundModernFans = self::readSubsystemFans($client, $ctx, $thermalSub, $chassisScope, $consumedSensorPaths);
             }
         }
@@ -34,6 +36,9 @@ final class ThermalReader
                 }
                 if (! $foundModernFans && is_array($thermal['Fans'] ?? null)) {
                     self::readLegacyFans($ctx, $thermal['Fans'], $chassisScope);
+                }
+                if (! $foundRedundancy) {
+                    RedundancyReader::read($ctx, 'fan', $thermal['Redundancy'] ?? null, $chassisScope);
                 }
             }
         }

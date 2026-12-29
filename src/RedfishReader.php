@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Proxmotion\HardwareMonitor;
 
+use Proxmotion\Extension\Device;
+
 final class RedfishReader
 {
     /** @param array<string, mixed> $root */
-    public static function read(RedfishClient $client, CollectorContext $ctx, array $root): void
+    public static function read(RedfishClient $client, CollectorContext $ctx, array $root, Device $device): void
     {
         $managers = isset($root['Managers']) ? $client->members($root['Managers']) : [];
         $systems = isset($root['Systems']) ? $client->members($root['Systems']) : [];
@@ -86,6 +88,8 @@ final class RedfishReader
         if ($client->incomplete()) {
             $ctx->addComponent('system', 'reading', 'Reading', 'unknown', [], 'Some parts did not answer or were beyond the limits of one reading. What is missing here may still exist.');
         }
+
+        EventReader::read($client, $ctx, $device, $presentSystems, $presentManagers);
 
         self::populateDeviceIdentity($ctx, $root, $presentSystems, $chassisList, $presentManagers, $ctrlInfo['firmware'] ?? $firstBios);
     }
