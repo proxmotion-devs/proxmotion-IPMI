@@ -1,0 +1,234 @@
+{
+    "device": {
+        "vendor": "Dell Inc.",
+        "model": "PowerEdge R630",
+        "serial": "SYNDR801",
+        "firmware": "2.85.85.85"
+    },
+    "metrics": [
+        {
+            "key": "disk-raid-integrated-1-1-disk-bay-7-enclosure-inter-3a615e03.life_left",
+            "label": "Drive bay 7 life left",
+            "value": 91,
+            "unit": "percent",
+            "component": "disk-raid-integrated-1-1-disk-bay-7-enclosure-inter-3a615e03"
+        },
+        {
+            "key": "fan-system-embedded-1-rear-blower.rpm",
+            "label": "Fan 4",
+            "value": 3000,
+            "unit": "rpm",
+            "component": "fan-system-embedded-1-rear-blower"
+        },
+        {
+            "key": "fan-system-embedded-1-system-board-fan1a.rpm",
+            "label": "Fan 1A",
+            "value": 5400,
+            "unit": "rpm",
+            "component": "fan-system-embedded-1-system-board-fan1a"
+        },
+        {
+            "key": "fan-system-embedded-1-system-board-fan1b.rpm",
+            "label": "Fan 1B",
+            "value": 4920,
+            "unit": "rpm",
+            "component": "fan-system-embedded-1-system-board-fan1b"
+        },
+        {
+            "key": "fan-system-embedded-1-system-board-fan3a.rpm",
+            "label": "Fan 3A",
+            "value": 5400,
+            "unit": "rpm",
+            "component": "fan-system-embedded-1-system-board-fan3a"
+        },
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 148,
+            "unit": "watt",
+            "component": null
+        }
+    ],
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc-idrac-embedded-1",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "Dell iDRAC",
+                "Generation": "iDRAC 8",
+                "Firmware": "2.85.85.85",
+                "Model": "13G Monolithic"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid-integrated-1-1-disk-bay-0-enclosure-inter-43e11600",
+            "label": "Drive bay 0",
+            "health": "ok",
+            "details": {
+                "Name": "Physical Disk 0:1:0",
+                "Serial number": "SYNDSK01",
+                "Media type": "SSD"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid-integrated-1-1-disk-bay-7-enclosure-inter-3a615e03",
+            "label": "Drive bay 7",
+            "health": "ok",
+            "details": {
+                "Name": "Physical Disk 0:1:7",
+                "Serial number": "SYNDSK71",
+                "Media type": "SSD",
+                "Predicted life left (%)": 91
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid-integrated-1-1-disk-bay-7-enclosure-inter-985e85aa",
+            "label": "Drive 3",
+            "health": "ok",
+            "details": {
+                "Name": "Physical Disk 0:1:7",
+                "Serial number": "SYNDSK72",
+                "Media type": "SSD"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-system-embedded-1-rear-blower",
+            "label": "Fan 4",
+            "health": "ok",
+            "details": {
+                "Sensor": "Rear blower"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-system-embedded-1-system-board-fan1a",
+            "label": "Fan 1A",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Fan1A",
+                "Location": "SystemBoard"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-system-embedded-1-system-board-fan1b",
+            "label": "Fan 1B",
+            "health": "warning",
+            "details": {
+                "Sensor": "System Board Fan1B",
+                "Location": "SystemBoard"
+            },
+            "problem": "The fan speed is outside its normal range."
+        },
+        {
+            "kind": "fan",
+            "id": "fan-system-embedded-1-system-board-fan3a",
+            "label": "Fan 3A",
+            "health": "ok",
+            "details": {
+                "Sensor": "System Board Fan3A",
+                "Location": "SystemBoard"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-system-embedded-1-idrac-embedded-1-dimmslota1",
+            "label": "DIMM A1",
+            "health": "ok",
+            "details": {
+                "Slot": "DIMM A1",
+                "Capacity (GiB)": 32,
+                "Serial number": "SYNMEMA1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-system-embedded-1-idrac-embedded-1-dimmslotb1",
+            "label": "DIMM B1",
+            "health": "ok",
+            "details": {
+                "Slot": "DIMM B1",
+                "Capacity (GiB)": 32,
+                "Serial number": "SYNMEMB1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-system-embedded-1-idrac-embedded-1-dimmslotc1",
+            "label": "Memory module 3",
+            "health": "ok",
+            "details": {
+                "Slot": "DIMM B1",
+                "Capacity (GiB)": 32,
+                "Serial number": "SYNMEMC1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-system-embedded-1-psu-slot-1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Name": "PS1 Status",
+                "Serial number": "SYNPSU801",
+                "Input voltage (V)": 220
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-system-embedded-1-psu-slot-2",
+            "label": "Power supply 2",
+            "health": "ok",
+            "details": {
+                "Name": "PS2 Status",
+                "Serial number": "SYNPSU802",
+                "Input voltage (V)": 220
+            },
+            "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "raid-system-embedded-1-raid-integrated-1-1",
+            "label": "Storage controller 1",
+            "health": "ok",
+            "details": {
+                "Name": "PERC H730"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system-system-embedded-1",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "Dell Inc.",
+                "Model": "PowerEdge R630",
+                "Serial number": "SYNDR801",
+                "Power state": "On"
+            },
+            "problem": null
+        }
+    ],
+    "state": {
+        "readings": 1,
+        "main_chassis": "System.Embedded.1"
+    }
+}

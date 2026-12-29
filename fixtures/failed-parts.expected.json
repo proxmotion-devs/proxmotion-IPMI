@@ -49,7 +49,7 @@
         {
             "kind": "memory",
             "id": "memory-sys-dimm1",
-            "label": "Memory module 1",
+            "label": "DIMM A1",
             "health": "warning",
             "details": {
                 "Slot": "DIMM_A1",

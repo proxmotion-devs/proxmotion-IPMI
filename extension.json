@@ -2,7 +2,7 @@
     "format": 1,
     "id": "hardware-monitor",
     "name": "Hardware monitor",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "publisher": "proxmotion-devs",
     "api": "1.0",
     "namespace": "Proxmotion\\HardwareMonitor",
@@ -12,8 +12,8 @@
     },
     "category": "hardware",
     "notes": {
-        "en": "IBM IMM2: shows the power drawn, so its energy and cost are counted, the temperatures with their limits, the fan speeds and each power supply. It asks for four more requests, all of them pages of the IMM2 that are only read. The temperatures need panel 1.1.0 or newer.",
-        "tr": "IBM IMM2: çekilen gücü (böylece enerjisi ve maliyeti hesaplanır), sınırlarıyla sıcaklıkları, fan hızlarını ve her güç kaynağını gösterir. Dört yeni istek ister; hepsi IMM2'nin yalnızca okunan sayfalarıdır. Sıcaklıklar için panel 1.1.0 veya yenisi gerekir."
+        "en": "Drives, fans and memory modules are called what is printed on the server where the controller says it (Drive bay 7, Fan 1A, DIMM B1). An iDRAC 8 that gives the rating of its power supplies as their input power no longer shows it.",
+        "tr": "Diskler, fanlar ve bellek modülleri, denetleyici bildirdiğinde sunucunun üzerinde yazan adla gösterilir (Disk yuvası 7, Fan 1A, DIMM B1). Güç kaynaklarının anma değerini giriş gücü diye bildiren iDRAC 8'de bu değer artık gösterilmez."
     },
     "panel": ">=1.1.0 <2.0.0",
     "dependencies": {},

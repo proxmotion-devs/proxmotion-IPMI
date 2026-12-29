@@ -108,8 +108,7 @@ final class SystemReader
 
             $rawId = Status::stringField($dimm, 'Id') ?? IdSlug::tailOfUri($odata);
             $slot = Status::stringField($dimm, 'DeviceLocator') ?? Status::stringField($dimm, 'Name') ?? $rawId;
-            $index = $ctx->nextIndex('memory');
-            $label = Labels::numbered('Memory module', $index, 64);
+            $label = $ctx->partLabel('memory', Labels::dimm($slot), 'Memory module');
             $health = Status::health($dimm);
 
             $ctx->addComponent('memory', IdSlug::component('memory', $systemScope, $rawId), $label, $health, [

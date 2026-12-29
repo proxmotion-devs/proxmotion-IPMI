@@ -31,6 +31,9 @@ final class CollectorContext
     /** @var array<string, int> */
     private array $counters = [];
 
+    /** @var array<string, true> */
+    private array $labels = [];
+
     private int $componentCount = 0;
 
     private int $metricCount = 0;
@@ -47,6 +50,24 @@ final class CollectorContext
         $this->counters[$group] = $next;
 
         return $next;
+    }
+
+    /**
+     * What is printed on the server where the controller says it and no other part has it, else a number.
+     * Someone replaces a part by this label, so two parts never share one.
+     */
+    public function partLabel(string $group, ?string $printed, string $base): string
+    {
+        $index = $this->nextIndex($group);
+        $label = $printed !== null && ! isset($this->labels[$printed]) ? $printed : null;
+        while ($label === null) {
+            $candidate = Labels::numbered($base, $index, 64);
+            $label = $candidate === $base || ! isset($this->labels[$candidate]) ? $candidate : null;
+            $index++;
+        }
+        $this->labels[$label] = true;
+
+        return $label;
     }
 
     /**

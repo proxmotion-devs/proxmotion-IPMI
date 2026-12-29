@@ -1,0 +1,311 @@
+{
+    "GET /redfish/v1": {
+        "json": {
+            "@odata.id": "/redfish/v1",
+            "RedfishVersion": "1.4.0",
+            "Product": "Integrated Dell Remote Access Controller",
+            "Managers": {
+                "@odata.id": "/redfish/v1/Managers"
+            },
+            "Systems": {
+                "@odata.id": "/redfish/v1/Systems"
+            },
+            "Chassis": {
+                "@odata.id": "/redfish/v1/Chassis"
+            }
+        }
+    },
+    "GET /redfish/v1/Managers": {
+        "json": {
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Managers/iDRAC.Embedded.1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/iDRAC.Embedded.1",
+            "Id": "iDRAC.Embedded.1",
+            "Model": "13G Monolithic",
+            "FirmwareVersion": "2.85.85.85",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems": {
+        "json": {
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1",
+            "Id": "System.Embedded.1",
+            "Manufacturer": "Dell Inc.",
+            "Model": "PowerEdge R630",
+            "SerialNumber": "SYNDR801",
+            "PowerState": "On",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Memory": {
+                "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory"
+            },
+            "Storage": {
+                "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Memory": {
+        "json": {
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/A1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/B1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/C1"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis": {
+        "json": {
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/System.Embedded.1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/System.Embedded.1",
+            "Id": "System.Embedded.1",
+            "ChassisType": "RackMount",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Power": {
+                "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power"
+            },
+            "Thermal": {
+                "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal"
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/System.Embedded.1/Power": {
+        "json": {
+            "PowerControl": [
+                {
+                    "MemberId": "PowerControl",
+                    "PowerConsumedWatts": 148
+                }
+            ],
+            "PowerSupplies": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.1",
+                    "MemberId": "PSU.Slot.1",
+                    "Name": "PS1 Status",
+                    "SerialNumber": "SYNPSU801",
+                    "PowerInputWatts": 900,
+                    "LineInputVoltage": 220,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.2",
+                    "MemberId": "PSU.Slot.2",
+                    "Name": "PS2 Status",
+                    "SerialNumber": "SYNPSU802",
+                    "PowerInputWatts": 900,
+                    "LineInputVoltage": 220,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/System.Embedded.1/Thermal": {
+        "json": {
+            "Temperatures": [],
+            "Fans": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Fans/1A",
+                    "MemberId": "0x17||Fan.Embedded.1A",
+                    "Name": "System Board Fan1A",
+                    "Reading": 5400,
+                    "ReadingUnits": "RPM",
+                    "PhysicalContext": "SystemBoard",
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Fans/3A",
+                    "MemberId": "0x17||Fan.Embedded.3A",
+                    "Name": "System Board Fan3A",
+                    "Reading": 5400,
+                    "ReadingUnits": "RPM",
+                    "PhysicalContext": "SystemBoard",
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Fans/1B",
+                    "MemberId": "0x17||Fan.Embedded.1B",
+                    "Name": "System Board Fan1B",
+                    "Reading": 4920,
+                    "ReadingUnits": "RPM",
+                    "PhysicalContext": "SystemBoard",
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "Warning"
+                    }
+                },
+                {
+                    "MemberId": "spare",
+                    "Name": "Rear blower",
+                    "Reading": 3000,
+                    "ReadingUnits": "RPM",
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Storage": {
+        "json": {
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Memory/A1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/A1",
+            "Id": "iDRAC.Embedded.1#DIMMSlotA1",
+            "Name": "DIMM A1",
+            "DeviceLocator": "DIMM A1",
+            "CapacityMiB": 32768,
+            "SerialNumber": "SYNMEMA1",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Memory/B1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/B1",
+            "Id": "iDRAC.Embedded.1#DIMMSlotB1",
+            "Name": "DIMM B1",
+            "DeviceLocator": "DIMM B1",
+            "CapacityMiB": 32768,
+            "SerialNumber": "SYNMEMB1",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Memory/C1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Memory/C1",
+            "Id": "iDRAC.Embedded.1#DIMMSlotC1",
+            "Name": "DIMM B1",
+            "DeviceLocator": "DIMM B1",
+            "CapacityMiB": 32768,
+            "SerialNumber": "SYNMEMC1",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1",
+            "Id": "RAID.Integrated.1-1",
+            "Name": "PERC H730",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Drives": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.0:Enclosure.Internal.0-1:RAID.Integrated.1-1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.7:Enclosure.Internal.0-1:RAID.Integrated.1-1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.7:Enclosure.Internal.0-2:RAID.Integrated.1-1"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.0:Enclosure.Internal.0-1:RAID.Integrated.1-1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.0:Enclosure.Internal.0-1:RAID.Integrated.1-1",
+            "Id": "Disk.Bay.0:Enclosure.Internal.0-1:RAID.Integrated.1-1",
+            "Name": "Physical Disk 0:1:0",
+            "SerialNumber": "SYNDSK01",
+            "MediaType": "SSD",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.7:Enclosure.Internal.0-1:RAID.Integrated.1-1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.7:Enclosure.Internal.0-1:RAID.Integrated.1-1",
+            "Id": "Disk.Bay.7:Enclosure.Internal.0-1:RAID.Integrated.1-1",
+            "Name": "Physical Disk 0:1:7",
+            "SerialNumber": "SYNDSK71",
+            "MediaType": "SSD",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "PredictedMediaLifeLeftPercent": 91
+        }
+    },
+    "GET /redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.7:Enclosure.Internal.0-2:RAID.Integrated.1-1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Storage/RAID.Integrated.1-1/Drives/Disk.Bay.7:Enclosure.Internal.0-2:RAID.Integrated.1-1",
+            "Id": "Disk.Bay.7:Enclosure.Internal.0-2:RAID.Integrated.1-1",
+            "Name": "Physical Disk 0:1:7",
+            "SerialNumber": "SYNDSK72",
+            "MediaType": "SSD",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    }
+}
