@@ -34,7 +34,7 @@ Display Turkish and English labels. Distinguish unsupported, stale, unavailable 
 | Family | Candidate interface | First questions to verify |
 | --- | --- | --- |
 | Dell iDRAC8, then newer generations | Redfish (`Oem.Dell` where needed) — written from public docs, untested on real hardware | Cumulative energy units, reset time, input watts, fans, PSU and event log |
-| IBM IMM2 | IPMI, SNMPv3 or vendor metrics (not supported by the Redfish extension yet; returns a clear unsupported message) | Whether available power is AC input or DC output, fan units and event coverage |
+| IBM IMM2 | Its web interface: health per group of parts and the disks (0.2.0). IPMI and SNMPv3 are out of reach of an HTTP-only extension | Whether available power is AC input or DC output, fan units and event coverage |
 | HPE iLO 4 and later | Redfish (`Oem.Hpe` / `Oem.Hp` where needed) — written from public docs, untested on real hardware | Generation-specific fields, power history and sensor availability |
 | Lenovo XCC, Supermicro BMC, generic Redfish | Redfish capability discovery — written from public docs, untested on real hardware | Validate one model and firmware at a time before claiming support |
 | Metered PDU, later | Supported outlet telemetry | Map every PSU feed and avoid double counting chassis totals |

@@ -1,0 +1,501 @@
+{
+    "GET /redfish/v1": {
+        "status": 308,
+        "headers": {
+            "location": "https://bmc.example.com/redfish/v1/"
+        },
+        "body": ""
+    },
+    "GET /redfish/v1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/",
+            "RedfishVersion": "1.6.0",
+            "Managers": {
+                "@odata.id": "/redfish/v1/Managers/"
+            },
+            "Systems": {
+                "@odata.id": "/redfish/v1/Systems/"
+            },
+            "Chassis": {
+                "@odata.id": "/redfish/v1/Chassis/"
+            },
+            "Oem": {
+                "Hp": {
+                    "Manager": [
+                        {
+                            "ManagerType": "iLO 4"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "GET /redfish/v1/Managers/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Managers/1/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Managers/1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/1/",
+            "Id": "1",
+            "Model": "iLO 4",
+            "FirmwareVersion": "iLO 4 v2.96",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/",
+            "Id": "1",
+            "Manufacturer": "HPE",
+            "Model": "ProLiant DL380 Gen10",
+            "SerialNumber": "SYNILO501",
+            "BiosVersion": "U30 v2.74 (07/21/2023)",
+            "HostName": "node02.lab.invalid",
+            "PowerState": "On",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Processors": {
+                "@odata.id": "/redfish/v1/Systems/1/Processors/"
+            },
+            "Memory": {
+                "@odata.id": "/redfish/v1/Systems/1/Memory/"
+            },
+            "Oem": {
+                "Hp": {
+                    "links": {
+                        "SmartStorage": {
+                            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Processors/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Processors/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/2/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Processors/1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Processors/1/",
+            "Id": "1",
+            "Socket": "Proc 1",
+            "Manufacturer": "Intel(R) Corporation",
+            "Model": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+            "ProcessorArchitecture": "x86",
+            "TotalCores": 12,
+            "TotalThreads": 24,
+            "MaxSpeedMHz": 3200,
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Processors/2/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Processors/2/",
+            "Id": "2",
+            "Socket": "Proc 2",
+            "Manufacturer": "Intel(R) Corporation",
+            "Model": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+            "ProcessorArchitecture": "x86",
+            "TotalCores": 12,
+            "TotalThreads": 24,
+            "MaxSpeedMHz": 3200,
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Memory/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Memory/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Memory/proc2dimm1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm2/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Memory/proc1dimm1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm1/",
+            "Id": "proc1dimm1",
+            "DeviceLocator": "PROC 1 DIMM 1",
+            "CapacityMiB": 16384,
+            "MemoryDeviceType": "DDR4",
+            "OperatingSpeedMhz": 2400,
+            "Manufacturer": "HPE",
+            "PartNumber": "840757-091",
+            "SerialNumber": "SYNHPED1",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Memory/proc2dimm1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Memory/proc2dimm1/",
+            "Id": "proc2dimm1",
+            "DeviceLocator": "PROC 2 DIMM 1",
+            "CapacityMiB": 16384,
+            "MemoryDeviceType": "DDR4",
+            "OperatingSpeedMhz": 2400,
+            "Manufacturer": "HPE",
+            "PartNumber": "840757-091",
+            "SerialNumber": "SYNHPED2",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Memory/proc1dimm2/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm2/",
+            "Id": "proc1dimm2",
+            "DeviceLocator": "PROC 1 DIMM 2",
+            "Status": {
+                "State": "Absent",
+                "Health": null
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/",
+            "Id": "SmartStorage",
+            "links": {
+                "ArrayControllers": {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/"
+                }
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/",
+            "Id": "0",
+            "Name": "HpeSmartStorageArrayController",
+            "Model": "HPE Smart Array P408i-a SR Gen10",
+            "SerialNumber": "SYNSAP408",
+            "FirmwareVersion": {
+                "Current": {
+                    "VersionString": "5.62"
+                }
+            },
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "links": {
+                "LogicalDrives": {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/"
+                },
+                "PhysicalDrives": {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/"
+                }
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/1/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/1/",
+            "Id": "1",
+            "LogicalDriveName": "OS_RAID1",
+            "Raid": "1",
+            "CapacityMiB": 921600,
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/2/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/1/",
+            "Id": "1",
+            "Location": "1I:1:1",
+            "Model": "VO000960JWZJL",
+            "SerialNumber": "SYNHPESSD1",
+            "FirmwareVersion": {
+                "Current": {
+                    "VersionString": "HPG1"
+                }
+            },
+            "InterfaceType": "SAS",
+            "MediaType": "SSD",
+            "CapacityMiB": 921600,
+            "SSDEnduranceUtilizationPercentage": 4,
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/2/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/2/",
+            "Id": "2",
+            "Location": "1I:1:2",
+            "Model": "EG001200JWJNQ",
+            "SerialNumber": "SYNHPEHDD2",
+            "FirmwareVersion": {
+                "Current": {
+                    "VersionString": "HPD3"
+                }
+            },
+            "InterfaceType": "SAS",
+            "MediaType": "HDD",
+            "CapacityMiB": 1146880,
+            "RotationalSpeedRpm": 10000,
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/",
+            "Id": "1",
+            "ChassisType": "RackMount",
+            "Manufacturer": "HPE",
+            "Model": "ProLiant DL380 Gen10",
+            "SerialNumber": "SYNILO501",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Thermal": {
+                "@odata.id": "/redfish/v1/Chassis/1/Thermal/"
+            },
+            "Power": {
+                "@odata.id": "/redfish/v1/Chassis/1/Power/"
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Thermal/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Thermal/",
+            "Id": "Thermal",
+            "Temperatures": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Temperatures/0",
+                    "MemberId": "0",
+                    "Name": "01-Inlet Ambient",
+                    "PhysicalContext": "Intake",
+                    "ReadingCelsius": 21,
+                    "UpperThresholdCritical": 42,
+                    "UpperThresholdFatal": 0,
+                    "Oem": {
+                        "Hp": {}
+                    },
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Temperatures/1",
+                    "MemberId": "1",
+                    "Name": "02-CPU 1",
+                    "PhysicalContext": "CPU",
+                    "ReadingCelsius": 52,
+                    "UpperThresholdCritical": 70,
+                    "UpperThresholdFatal": 0,
+                    "Oem": {
+                        "Hp": {}
+                    },
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Temperatures/2",
+                    "MemberId": "2",
+                    "Name": "03-P/S Zone",
+                    "PhysicalContext": "PowerSupply",
+                    "ReadingCelsius": null,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                }
+            ],
+            "Fans": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Fans/0",
+                    "MemberId": "0",
+                    "Name": "Fan 1",
+                    "Reading": 28,
+                    "ReadingUnits": "Percent",
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Fans/1",
+                    "MemberId": "1",
+                    "Name": "Fan 2",
+                    "Reading": 31,
+                    "ReadingUnits": "Percent",
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Power/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Power/",
+            "Id": "Power",
+            "PowerControl": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Power/#/PowerControl/0",
+                    "MemberId": "0",
+                    "PowerConsumedWatts": 198,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                }
+            ],
+            "Redundancy": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Power/#/Redundancy/0",
+                    "MemberId": "0",
+                    "Mode": "Failover",
+                    "MinNumNeeded": 1,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                }
+            ],
+            "PowerSupplies": [
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Power/#/PowerSupplies/0",
+                    "MemberId": "0",
+                    "Name": "HpeServerPowerSupply",
+                    "Manufacturer": "CHCNY",
+                    "Model": "865414-B21",
+                    "SerialNumber": "SYNHPEPSU1",
+                    "FirmwareVersion": "1.00",
+                    "PowerSupplyType": "AC",
+                    "PowerCapacityWatts": 800,
+                    "LineInputVoltage": 228,
+                    "LastPowerOutputWatts": 90,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                },
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/Power/#/PowerSupplies/1",
+                    "MemberId": "1",
+                    "Name": "HpeServerPowerSupply",
+                    "Manufacturer": "CHCNY",
+                    "Model": "865414-B21",
+                    "SerialNumber": "SYNHPEPSU2",
+                    "FirmwareVersion": "1.00",
+                    "PowerSupplyType": "AC",
+                    "PowerCapacityWatts": 800,
+                    "LineInputVoltage": 228,
+                    "LastPowerOutputWatts": 88,
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
+                }
+            ]
+        }
+    }
+}

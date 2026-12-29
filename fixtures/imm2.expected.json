@@ -1,0 +1,122 @@
+{
+    "device": {
+        "vendor": "IBM"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "IBM IMM2"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "imm2-cooling-devices",
+            "label": "Cooling",
+            "health": "ok",
+            "details": {
+                "Name": "Cooling Devices",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "imm2-power-modules",
+            "label": "Power modules",
+            "health": "critical",
+            "details": {
+                "Name": "Power Modules",
+                "Status": "Critical"
+            },
+            "problem": "The controller reported a critical fault in this group of parts."
+        },
+        {
+            "kind": "disk",
+            "id": "imm2-disks",
+            "label": "Disks",
+            "health": "ok",
+            "details": {
+                "Name": "Disks",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "imm2-processors",
+            "label": "Processors",
+            "health": "ok",
+            "details": {
+                "Name": "Processors",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "imm2-memory",
+            "label": "Memory",
+            "health": "warning",
+            "details": {
+                "Name": "Memory",
+                "Status": "Warning"
+            },
+            "problem": "The controller reported a warning in this group of parts."
+        },
+        {
+            "kind": "system",
+            "id": "imm2-system",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Name": "System",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "other",
+            "id": "imm2-adapters",
+            "label": "Adapters",
+            "health": "unknown",
+            "details": {
+                "Name": "Adapters",
+                "Status": "Unavailable"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-0",
+            "label": "Drive 1",
+            "health": "unknown",
+            "details": {
+                "Slot": 0,
+                "Model": "EXAMPLE300",
+                "Firmware": "A1",
+                "Controller": "EXAMPLE RAID"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-1",
+            "label": "Drive 2",
+            "health": "unknown",
+            "details": {
+                "Slot": 1,
+                "Model": "EXAMPLE300",
+                "Firmware": "A1",
+                "Controller": "EXAMPLE RAID"
+            },
+            "problem": null
+        }
+    ],
+    "metrics": [],
+    "state": {}
+}

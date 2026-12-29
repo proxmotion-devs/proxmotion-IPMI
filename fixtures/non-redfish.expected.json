@@ -1,4 +1,4 @@
 {
     "error": "failed",
-    "message": "This controller does not expose Redfish (for example IBM IMM2) and is not supported yet."
+    "message": "This controller does not offer Redfish and is not supported."
 }

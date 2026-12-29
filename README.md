@@ -1,8 +1,8 @@
-# Hardware monitor (Redfish)
+# Hardware monitor
 
-Read-only [Proxmotion](https://github.com/proxmotion-devs/proxmotion) panel extension (`hardware-monitor`, Extension API `1.0`, panel `>=1.1.0 <2.0.0`) that reads server management controllers (BMC) over HTTPS/Redfish using HTTP Basic authentication.
+Read-only [Proxmotion](https://github.com/proxmotion-devs/proxmotion) panel extension (`hardware-monitor`, Extension API `1.0`, panel `>=1.1.0 <2.0.0`) that reads server management controllers (BMC): over HTTPS/Redfish using HTTP Basic authentication, or through the web interface of an IBM/Lenovo IMM2, which has no Redfish.
 
-The extension sends only `GET` requests under `/redfish/v1` (at most 115 requests per reading, using `$expand` only when advertised by the Redfish service root). It never performs power actions, configuration changes or `POST` requests.
+On a Redfish controller the extension sends only `GET` requests under `/redfish/v1` (at most 115 requests per reading, using `$expand` only when advertised by the Redfish service root). On an IMM2 it signs in (`POST /data/login`, the only `POST` it may send), reads two pages and signs out again. It never performs power actions or configuration changes.
 
 ## What it reads
 
@@ -25,15 +25,32 @@ Data quality rules enforced during collection:
 
 ## Supported controllers
 
-| Controller family | Status | Notes |
-| --- | --- | --- |
-| Dell iDRAC 8 and iDRAC 9 | Written from the public documentation, not tested on a real device | Standard Redfish plus `Oem.Dell` generation detection (`13G` vs `14G`–`16G`), virtual disk RAID fallback and `RemainingRatedWriteEndurance` |
-| HPE iLO 4, iLO 5 and iLO 6 | Written from the public documentation, not tested on a real device | Standard Redfish plus `Oem.Hpe` / `Oem.Hp` generation detection, legacy fan units and `SmartStorage` fallback |
-| Lenovo XClarity Controller (XCC / XCC2) | Written from the public documentation, not tested on a real device | Standard Redfish and `$expand` when advertised by the service root |
-| Supermicro BMC (Redfish) | Written from the public documentation, not tested on a real device | Standard Redfish including `ThermalSubsystem`, `PowerSubsystem`, `EnvironmentMetrics` and `Sensors` |
-| Generic DMTF Redfish (`1.0`+) | Written from the public documentation, not tested on a real device | Link discovery starting at `/redfish/v1` without hardcoded member names |
+**No row of this table was tested on a real device yet.** *Documentation* means that the reader follows what the vendor or the DMTF publishes and was run against synthetic answers in `fixtures/`; *published clients* means that the vendor documents nothing and the reader follows what open-source clients of real devices expect. Please open an issue with the model, the firmware version and what was missing or wrong, never with a serial number, address or password.
 
-**Unsupported controllers**: Controllers without a Redfish service at `/redfish/v1` (such as IBM IMM2 or IPMI-only BMCs) are not supported yet and fail collection with a clear message telling the administrator that the controller does not expose Redfish.
+| Controller | Typical servers | Firmware | How it is read | Based on | Recorded answers |
+| --- | --- | --- | --- | --- | --- |
+| HPE iLO 4 | ProLiant Gen8, Gen9 | 2.30 or newer ([Redfish 1.0 since 2.30](https://hewlettpackard.github.io/ilo-rest-api-docs/ilo4)) | Redfish, `Oem.Hp`, SmartStorage | Documentation | `ilo4` |
+| HPE iLO 5 | ProLiant Gen10 | Any | Redfish, `Oem.Hpe`, SmartStorage where `Storage` is missing | Documentation | `ilo5` |
+| HPE iLO 6 | ProLiant Gen11 | Any | Redfish, as iLO 5 | Documentation | None of its own |
+| Dell iDRAC 7 and 8 | PowerEdge 12th and 13th generation | [2.30.30.30](https://www.dell.com/support/manuals/en-us/idrac7-8-lifecycle-controller-v2.30.30.30/redfish_v2.30.30.30/overview) or newer; early ones report less | Redfish | Documentation | None of its own |
+| Dell iDRAC 9 | PowerEdge 14th to 16th generation | Any | Redfish, `Oem.Dell` | Documentation | `idrac9` |
+| Lenovo XCC and XCC2 | ThinkSystem | [Any documented one](https://pubs.lenovo.com/xcc-restapi/) | Redfish | Documentation | `xcc` |
+| Supermicro | [X10 and H11 or newer](https://www.supermicro.com/en/solutions/management-software/redfish) | Depends on the board; Redfish may need the licence `SFT-OOB-LIC` or `SFT-DCMS-SINGLE` | Redfish | Documentation | `modern-subsystems` (not specific to it) |
+| Other DMTF Redfish | | 1.0 or newer | Redfish, links followed from `/redfish/v1` | Documentation | `modern-subsystems` |
+| IBM/Lenovo IMM2 | System x M4 and M5 | Unknown; needs the web interface | Web interface, see below | Published clients | `imm2` |
+
+### IBM/Lenovo IMM2
+
+[The interfaces documented for IMM2](https://lenovopress.lenovo.com/tips0849) are IPMI, SNMP and CIM, not Redfish, and an extension can speak only HTTP(S). What its web interface answers to published clients is little, so an IMM2 gives **only**:
+
+- the health of each group of parts: cooling, power modules, disks, processors, memory, system and adapters;
+- the disks behind a RAID controller: slot, model and firmware. Their health is known only for all of them together.
+
+It gives **no** temperatures, fan speeds, power, energy, serial numbers or single failed parts. So *Energy* stays empty for it, and the panel cannot tell when the server behind the address was replaced. A firmware that answers in another form is reported as such instead of being guessed at. It needs panel 1.1.0-beta.21 or newer.
+
+### Not supported
+
+Controllers with neither Redfish nor an IMM2 web interface: IPMI-only BMCs, IBM IMM (the first one), Dell iDRAC 6 and older, HPE iLO 3 and older. The reading fails with a message saying so, and the password is not sent to any sign-in page.
 
 ## Creating a read-only BMC account
 
@@ -61,6 +78,12 @@ Always use a dedicated read-only account for monitoring.
 3. Enter a user name and password, select the **Read Only** role (no power, remote console or configuration permissions) and save.
 4. Verify that the Redfish service is enabled under **BMC Configuration → Network → Service Enablement**.
 
+### IBM/Lenovo IMM2
+
+1. Sign in to the IMM2 web interface as an administrator.
+2. Open **IMM Management → Users** and create a user with the authority level **Read-Only**.
+3. Each reading opens a session and closes it again. When the IMM2 has no free session, the device says so.
+
 ## Running the tests
 
 Run the standalone fixture suite against the panel's `runtime.php`:
@@ -84,7 +107,7 @@ From a Proxmotion panel directory (`>=1.1.0`):
 
 ```bash
 php artisan extensions:pack /path/to/ext-ipmi --out=./dist
-php artisan extensions:check ./dist/hardware-monitor-0.1.0.proxext
+php artisan extensions:check ./dist/hardware-monitor-0.2.0.proxext
 ```
 
 The package has no signature of its own. Panels accept it only while the signed extension catalog of Proxmotion lists its digest, so install it from *Extensions → Catalog* (panel 1.1.0-beta.20 or newer).
