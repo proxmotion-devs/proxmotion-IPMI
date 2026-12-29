@@ -7,13 +7,20 @@ namespace Proxmotion\HardwareMonitor;
 use Proxmotion\Extension\AccessDenied;
 use Proxmotion\Extension\CollectFailed;
 use Proxmotion\Extension\Device;
+use Proxmotion\Extension\DeviceUnreachable;
 
 final class RedfishClient
 {
     private const int MAX_REQUESTS = 115;
 
     /** Below timeout_seconds of the manifest, so that a slow controller still gives a reading. */
-    private const int MAX_SECONDS = 140;
+    private const int MAX_SECONDS = 250;
+
+    /** An iDRAC 8 signs in again for every page, which takes it from one second to half a minute. */
+    private const int PAGE_SECONDS = 45;
+
+    /** When the last answer must have come, still below timeout_seconds of the manifest. */
+    private const int LAST_ANSWER = 285;
 
     private readonly int $startedAt;
 
@@ -39,11 +46,11 @@ final class RedfishClient
     public function fetchServiceRoot(): array
     {
         $this->requests++;
-        $response = $this->device->get('/redfish/v1', ['Accept' => 'application/json']);
+        $response = $this->device->get('/redfish/v1', ['Accept' => 'application/json'], self::PAGE_SECONDS);
         // HPE iLO sends every path without a slash at the end to the one with it.
         if ($response->status >= 300 && $response->status < 400 && self::normalizeLink($response->headers['location'] ?? null) === '/redfish/v1/') {
             $this->requests++;
-            $response = $this->device->get('/redfish/v1/', ['Accept' => 'application/json']);
+            $response = $this->device->get('/redfish/v1/', ['Accept' => 'application/json'], self::PAGE_SECONDS);
         }
 
         if ($response->status === 404
@@ -309,12 +316,20 @@ final class RedfishClient
 
         $this->requests++;
         try {
-            $response = $this->device->get($target, ['Accept' => 'application/json']);
+            $response = $this->device->get($target, ['Accept' => 'application/json'], $this->patience());
         } catch (AccessDenied $e) {
             if (str_contains($e->getMessage(), '401')) {
                 throw $e;
             }
             $this->forbiddenSubrequests++;
+
+            return null;
+        } catch (DeviceUnreachable $e) {
+            // One page that came too late does not throw away what the others gave.
+            if ($this->succeededSubrequests === 0) {
+                throw $e;
+            }
+            $this->incomplete = true;
 
             return null;
         } catch (CollectFailed) {
@@ -339,6 +354,13 @@ final class RedfishClient
         $this->succeededSubrequests++;
 
         return $data;
+    }
+
+    private function patience(): int
+    {
+        $left = self::LAST_ANSWER - intdiv(hrtime(true) - $this->startedAt, 1_000_000_000);
+
+        return max(1, min(self::PAGE_SECONDS, $left));
     }
 
     /** @param array<string, mixed> $data */

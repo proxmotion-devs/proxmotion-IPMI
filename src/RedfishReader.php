@@ -59,16 +59,8 @@ final class RedfishReader
         }
 
         $presentSystems = array_values(array_filter($systems, static fn (array $s): bool => ! Status::isAbsent($s)));
-        $systemTotal = count($presentSystems);
-        $firstBios = null;
 
-        foreach ($presentSystems as $system) {
-            $bios = SystemReader::read($client, $ctx, $system, $systemTotal);
-            if ($firstBios === null && $bios !== null) {
-                $firstBios = $bios;
-            }
-        }
-
+        // Disks before processors and memory modules: each module is a page of its own.
         foreach ($presentSystems as $system) {
             $odata = is_string($system['@odata.id'] ?? null) ? $system['@odata.id'] : null;
             $systemScope = Status::stringField($system, 'Id') ?? IdSlug::tailOfUri($odata);
@@ -83,6 +75,16 @@ final class RedfishReader
             $chassisScope = Status::stringField($chassis, 'Id') ?? IdSlug::tailOfUri($odata);
 
             StorageReader::readChassisDrives($client, $ctx, $chassis, $chassisScope);
+        }
+
+        $systemTotal = count($presentSystems);
+        $firstBios = null;
+
+        foreach ($presentSystems as $system) {
+            $bios = SystemReader::read($client, $ctx, $system, $systemTotal);
+            if ($firstBios === null && $bios !== null) {
+                $firstBios = $bios;
+            }
         }
 
         if ($client->incomplete()) {

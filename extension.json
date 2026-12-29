@@ -2,7 +2,7 @@
     "format": 1,
     "id": "hardware-monitor",
     "name": "Hardware monitor",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "publisher": "proxmotion-devs",
     "api": "1.0",
     "namespace": "Proxmotion\\HardwareMonitor",
@@ -12,8 +12,8 @@
     },
     "category": "hardware",
     "notes": {
-        "en": "Drives, fans and memory modules are called what is printed on the server where the controller says it (Drive bay 7, Fan 1A, DIMM B1). An iDRAC 8 that gives the rating of its power supplies as their input power no longer shows it.",
-        "tr": "Diskler, fanlar ve bellek modülleri, denetleyici bildirdiğinde sunucunun üzerinde yazan adla gösterilir (Disk yuvası 7, Fan 1A, DIMM B1). Güç kaynaklarının anma değerini giriş gücü diye bildiren iDRAC 8'de bu değer artık gösterilmez."
+        "en": "Slow controllers: a page may take 45 seconds instead of 20, and one that comes too late no longer throws away the whole reading. An iDRAC 8 can need half a minute for a page.",
+        "tr": "Yavaş denetleyiciler: bir sayfa 20 yerine 45 saniye sürebilir, geç kalan bir sayfa artık bütün okumayı boşa çıkarmaz. Bir iDRAC 8'in tek sayfa için yarım dakikaya ihtiyacı olabilir."
     },
     "panel": ">=1.1.0 <2.0.0",
     "dependencies": {},
@@ -39,5 +39,5 @@
     ],
     "settings": [],
     "interval_seconds": 300,
-    "timeout_seconds": 180
+    "timeout_seconds": 300
 }

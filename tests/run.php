@@ -207,7 +207,7 @@ function validateManifest(array $manifest, array &$failures): array
         'format' => 1,
         'id' => 'hardware-monitor',
         'name' => 'Hardware monitor',
-        'version' => '0.4.1',
+        'version' => '0.4.2',
         'publisher' => 'proxmotion-devs',
         'api' => '1.0',
         'namespace' => 'Proxmotion\\HardwareMonitor',

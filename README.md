@@ -21,7 +21,7 @@ Data quality rules enforced during collection:
 - Missing or unreported health is reported as `unknown`, never `ok`.
 - Physical parts linked from both `Systems` and `Chassis` are deduplicated so they are never counted twice.
 - Component identifiers and metric keys derive from stable Redfish identifiers and survive controller restarts.
-- A failed sub-resource (`403`, `404`, `5xx`) does not discard the rest of the reading. When a part did not answer, or a limit was reached (115 requests, 140 seconds), the component *Reading* says that the reading is incomplete.
+- A failed sub-resource (`403`, `404`, `5xx`) does not discard the rest of the reading. A page may take 45 seconds. When a part did not answer in time, or a limit was reached (115 requests, 250 seconds), the component *Reading* says that the reading is incomplete.
 - English and Turkish (`lang/tr.json`) texts are included for every label and problem message the extension produces.
 
 ## Supported controllers
@@ -113,7 +113,7 @@ From a Proxmotion panel directory (`>=1.1.0`):
 
 ```bash
 php artisan extensions:pack /path/to/ext-ipmi --out=./dist
-php artisan extensions:check ./dist/hardware-monitor-0.4.1.proxext
+php artisan extensions:check ./dist/hardware-monitor-0.4.2.proxext
 ```
 
 The package has no signature of its own. Panels accept it only while the signed extension catalog of Proxmotion lists its digest, so install it from *Extensions → Catalog* (panel 1.1.0-beta.20 or newer).
