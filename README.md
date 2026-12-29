@@ -83,17 +83,11 @@ php artisan extensions:check /path/to/ext-ipmi --recorded=/path/to/ext-ipmi/fixt
 From a Proxmotion panel directory (`>=1.1.0`):
 
 ```bash
-# First build: create an Ed25519 signing key outside this repository and back it up
-php artisan extensions:pack /path/to/ext-ipmi --key=/secure/path/proxmotion-devs.key --new-key --out=./dist
-
-# Later builds: reuse the same signing key
-php artisan extensions:pack /path/to/ext-ipmi --key=/secure/path/proxmotion-devs.key --out=./dist
-
-# Verify the signed .proxext package
+php artisan extensions:pack /path/to/ext-ipmi --out=./dist
 php artisan extensions:check ./dist/hardware-monitor-0.1.0.proxext
 ```
 
-Keep the signing key secret and outside the repository: panels only accept updates signed with the same publisher key.
+The package has no signature of its own. Panels accept it only while the signed extension catalog of Proxmotion lists its digest, so install it from *Extensions → Catalog* (panel 1.1.0-beta.20 or newer).
 
 ## Planning documents
 
