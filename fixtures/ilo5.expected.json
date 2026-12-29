@@ -1,0 +1,325 @@
+{
+    "device": {
+        "vendor": "HPE",
+        "model": "ProLiant DL380 Gen10",
+        "serial": "SYNILO501",
+        "firmware": "iLO 5 v2.96",
+        "name": "node02.lab.invalid"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc-1",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "HPE iLO",
+                "Generation": "iLO 5",
+                "Firmware": "iLO 5 v2.96",
+                "Model": "iLO 5"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system-1",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "HPE",
+                "Model": "ProLiant DL380 Gen10",
+                "Serial number": "SYNILO501",
+                "BIOS version": "U30 v2.74 (07/21/2023)",
+                "Power state": "On"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-1-1",
+            "label": "Processor 1",
+            "health": "ok",
+            "details": {
+                "Socket": "Proc 1",
+                "Manufacturer": "Intel(R) Corporation",
+                "Model": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+                "Architecture": "x86",
+                "Cores": 12,
+                "Threads": 24,
+                "Max speed (MHz)": 3200
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-1-2",
+            "label": "Processor 2",
+            "health": "ok",
+            "details": {
+                "Socket": "Proc 2",
+                "Manufacturer": "Intel(R) Corporation",
+                "Model": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+                "Architecture": "x86",
+                "Cores": 12,
+                "Threads": 24,
+                "Max speed (MHz)": 3200
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-1-proc1dimm1",
+            "label": "Memory module 1",
+            "health": "ok",
+            "details": {
+                "Slot": "PROC 1 DIMM 1",
+                "Capacity (GiB)": 16,
+                "Type": "DDR4",
+                "Speed (MHz)": 2400,
+                "Manufacturer": "HPE",
+                "Part number": "840757-091",
+                "Serial number": "SYNHPED1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-1-proc2dimm1",
+            "label": "Memory module 2",
+            "health": "ok",
+            "details": {
+                "Slot": "PROC 2 DIMM 1",
+                "Capacity (GiB)": 16,
+                "Type": "DDR4",
+                "Speed (MHz)": 2400,
+                "Manufacturer": "HPE",
+                "Part number": "840757-091",
+                "Serial number": "SYNHPED2"
+            },
+            "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "raid-1-0",
+            "label": "Storage controller 1",
+            "health": "ok",
+            "details": {
+                "Name": "HpeSmartStorageArrayController",
+                "Model": "HPE Smart Array P408i-a SR Gen10",
+                "Serial number": "SYNSAP408",
+                "Firmware": "5.62"
+            },
+            "problem": null
+        },
+        {
+            "kind": "volume",
+            "id": "volume-0-1",
+            "label": "Volume 1",
+            "health": "ok",
+            "details": {
+                "Name": "OS_RAID1",
+                "RAID level": "RAID 1",
+                "Capacity (GiB)": 900
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-1",
+            "label": "Drive 1",
+            "health": "ok",
+            "details": {
+                "Name": "1I:1:1",
+                "Model": "VO000960JWZJL",
+                "Serial number": "SYNHPESSD1",
+                "Firmware": "HPG1",
+                "Protocol": "SAS",
+                "Media type": "SSD",
+                "Capacity (GiB)": 900,
+                "Predicted life left (%)": 96
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-2",
+            "label": "Drive 2",
+            "health": "ok",
+            "details": {
+                "Name": "1I:1:2",
+                "Model": "EG001200JWJNQ",
+                "Serial number": "SYNHPEHDD2",
+                "Firmware": "HPD3",
+                "Protocol": "SAS",
+                "Media type": "HDD",
+                "Capacity (GiB)": 1120,
+                "Rotation speed (RPM)": 10000
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-1-01-inlet-ambient",
+            "label": "Inlet temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "01-Inlet Ambient",
+                "Location": "Intake",
+                "Upper critical (°C)": 42
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-1-02-cpu-1",
+            "label": "CPU 1 temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "02-CPU 1",
+                "Location": "CPU",
+                "Upper critical (°C)": 70
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-1-03-p-s-zone",
+            "label": "Power supply temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "03-P/S Zone",
+                "Location": "PowerSupply"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1-fan-1",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 1"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1-fan-2",
+            "label": "Fan 2",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 2"
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-redundancy-1-0",
+            "label": "Power redundancy",
+            "health": "ok",
+            "details": {
+                "Redundancy mode": "Failover",
+                "Minimum needed": 1
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1-0",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Name": "HpeServerPowerSupply",
+                "Manufacturer": "CHCNY",
+                "Model": "865414-B21",
+                "Serial number": "SYNHPEPSU1",
+                "Firmware": "1.00",
+                "Input type": "AC",
+                "Capacity (W)": 800,
+                "Input voltage (V)": 228,
+                "DC output power (W)": 90
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1-1",
+            "label": "Power supply 2",
+            "health": "ok",
+            "details": {
+                "Name": "HpeServerPowerSupply",
+                "Manufacturer": "CHCNY",
+                "Model": "865414-B21",
+                "Serial number": "SYNHPEPSU2",
+                "Firmware": "1.00",
+                "Input type": "AC",
+                "Capacity (W)": 800,
+                "Input voltage (V)": 228,
+                "DC output power (W)": 88
+            },
+            "problem": null
+        }
+    ],
+    "metrics": [
+        {
+            "key": "disk-0-1.life_left",
+            "label": "Drive 1 life left",
+            "value": 96,
+            "unit": "percent",
+            "component": "disk-0-1"
+        },
+        {
+            "key": "temp-1-01-inlet-ambient.celsius",
+            "label": "Inlet temperature",
+            "value": 21,
+            "unit": "celsius",
+            "component": "temp-1-01-inlet-ambient"
+        },
+        {
+            "key": "temp-1-02-cpu-1.celsius",
+            "label": "CPU 1 temperature",
+            "value": 52,
+            "unit": "celsius",
+            "component": "temp-1-02-cpu-1"
+        },
+        {
+            "key": "fan-1-fan-1.percent",
+            "label": "Fan 1",
+            "value": 28,
+            "unit": "percent",
+            "component": "fan-1-fan-1"
+        },
+        {
+            "key": "fan-1-fan-2.percent",
+            "label": "Fan 2",
+            "value": 31,
+            "unit": "percent",
+            "component": "fan-1-fan-2"
+        },
+        {
+            "key": "psu-1-0.dc_output_watts",
+            "label": "Power supply 1 DC output power",
+            "value": 90,
+            "unit": "watt",
+            "component": "psu-1-0"
+        },
+        {
+            "key": "psu-1-1.dc_output_watts",
+            "label": "Power supply 2 DC output power",
+            "value": 88,
+            "unit": "watt",
+            "component": "psu-1-1"
+        },
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 198,
+            "unit": "watt",
+            "component": null
+        }
+    ],
+    "state": {
+        "readings": 1,
+        "main_chassis": "1"
+    }
+}

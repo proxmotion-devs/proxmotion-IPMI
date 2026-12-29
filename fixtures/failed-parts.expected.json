@@ -1,0 +1,274 @@
+{
+    "device": {
+        "vendor": "GenericVendor",
+        "model": "Server 2U-R",
+        "serial": "SYNFAIL01",
+        "firmware": "2.4.0"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc-bmc",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "Redfish BMC",
+                "Firmware": "2.4.0"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system-sys",
+            "label": "System",
+            "health": "critical",
+            "details": {
+                "Manufacturer": "GenericVendor",
+                "Model": "Server 2U-R",
+                "Serial number": "SYNFAIL01",
+                "BIOS version": "1.14",
+                "Power state": "On"
+            },
+            "problem": "The system reported a critical hardware fault."
+        },
+        {
+            "kind": "cpu",
+            "id": "cpu-sys-cpu1",
+            "label": "Processor 1",
+            "health": "ok",
+            "details": {
+                "Socket": "CPU 1",
+                "Manufacturer": "AMD",
+                "Model": "AMD EPYC 7443P 24-Core Processor",
+                "Architecture": "x86",
+                "Cores": 24,
+                "Threads": 48
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "memory-sys-dimm1",
+            "label": "Memory module 1",
+            "health": "warning",
+            "details": {
+                "Slot": "DIMM_A1",
+                "Capacity (GiB)": 32,
+                "Type": "DDR4",
+                "Speed (MHz)": 3200,
+                "Manufacturer": "Samsung",
+                "Serial number": "SYNFAILDIMM1"
+            },
+            "problem": "The memory module reported correctable errors or a warning."
+        },
+        {
+            "kind": "raid",
+            "id": "raid-sys-raid0-0",
+            "label": "Storage controller 1",
+            "health": "warning",
+            "details": {
+                "Name": "Hardware RAID",
+                "Model": "MegaRAID 9560-8i",
+                "Serial number": "SYNFAILRAID1",
+                "Firmware": "52.26.0-4910"
+            },
+            "problem": "The storage controller reported a warning."
+        },
+        {
+            "kind": "volume",
+            "id": "volume-raid0-vol0",
+            "label": "Volume 1",
+            "health": "warning",
+            "details": {
+                "Name": "Array0",
+                "RAID level": "RAID5",
+                "Capacity (GiB)": 1000
+            },
+            "problem": "The logical volume is degraded or rebuilding."
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid0-disk0",
+            "label": "Drive 1",
+            "health": "warning",
+            "details": {
+                "Name": "Slot 0",
+                "Model": "Enterprise SSD 500G",
+                "Serial number": "SYNFAILD0",
+                "Protocol": "SAS",
+                "Media type": "SSD",
+                "Capacity (GiB)": 500,
+                "Predicted life left (%)": 4,
+                "Failure predicted": true
+            },
+            "problem": "The drive predicts an upcoming media or hardware failure."
+        },
+        {
+            "kind": "disk",
+            "id": "disk-raid0-disk1",
+            "label": "Drive 2",
+            "health": "critical",
+            "details": {
+                "Name": "Slot 1",
+                "Model": "Enterprise SSD 500G",
+                "Serial number": "SYNFAILD1",
+                "Protocol": "SAS",
+                "Media type": "SSD",
+                "Capacity (GiB)": 500,
+                "Failure predicted": true
+            },
+            "problem": "The drive has failed."
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-ch-inlet",
+            "label": "Inlet temperature",
+            "health": "warning",
+            "details": {
+                "Sensor": "Inlet",
+                "Location": "Intake",
+                "Upper warning (°C)": 38,
+                "Upper critical (°C)": 45
+            },
+            "problem": "The temperature is outside its normal range."
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-ch-cpu-1",
+            "label": "CPU 1 temperature",
+            "health": "critical",
+            "details": {
+                "Sensor": "CPU 1",
+                "Location": "CPU",
+                "Upper warning (°C)": 88,
+                "Upper critical (°C)": 93
+            },
+            "problem": "The temperature exceeded a critical threshold."
+        },
+        {
+            "kind": "fan",
+            "id": "fan-ch-fan-1",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 1",
+                "Lower critical": 800
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-ch-fan-2",
+            "label": "Fan 2",
+            "health": "critical",
+            "details": {
+                "Sensor": "Fan 2",
+                "Lower critical": 800
+            },
+            "problem": "The fan has failed or crossed a critical threshold."
+        },
+        {
+            "kind": "psu",
+            "id": "psu-redundancy-ch-0",
+            "label": "Power redundancy",
+            "health": "critical",
+            "details": {
+                "Redundancy mode": "Failover",
+                "Minimum needed": 1
+            },
+            "problem": "Power supply redundancy is lost."
+        },
+        {
+            "kind": "psu",
+            "id": "psu-ch-psu1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Name": "PSU 1",
+                "Serial number": "SYNFAILPSU1",
+                "Input type": "AC",
+                "Capacity (W)": 750,
+                "Input voltage (V)": 230,
+                "Input power (W)": 210
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-ch-psu2",
+            "label": "Power supply 2",
+            "health": "critical",
+            "details": {
+                "Name": "PSU 2",
+                "Serial number": "SYNFAILPSU2",
+                "Input type": "AC",
+                "Capacity (W)": 750,
+                "Input voltage (V)": 0,
+                "Input power (W)": 0
+            },
+            "problem": "The power supply has failed or has no input power."
+        }
+    ],
+    "metrics": [
+        {
+            "key": "disk-raid0-disk0.life_left",
+            "label": "Drive 1 life left",
+            "value": 4,
+            "unit": "percent",
+            "component": "disk-raid0-disk0"
+        },
+        {
+            "key": "temp-ch-inlet.celsius",
+            "label": "Inlet temperature",
+            "value": 40,
+            "unit": "celsius",
+            "component": "temp-ch-inlet"
+        },
+        {
+            "key": "temp-ch-cpu-1.celsius",
+            "label": "CPU 1 temperature",
+            "value": 96.5,
+            "unit": "celsius",
+            "component": "temp-ch-cpu-1"
+        },
+        {
+            "key": "fan-ch-fan-1.rpm",
+            "label": "Fan 1",
+            "value": 7200,
+            "unit": "rpm",
+            "component": "fan-ch-fan-1"
+        },
+        {
+            "key": "fan-ch-fan-2.rpm",
+            "label": "Fan 2",
+            "value": 0,
+            "unit": "rpm",
+            "component": "fan-ch-fan-2"
+        },
+        {
+            "key": "psu-ch-psu1.input_watts",
+            "label": "Power supply 1 input power",
+            "value": 210,
+            "unit": "watt",
+            "component": "psu-ch-psu1"
+        },
+        {
+            "key": "psu-ch-psu2.input_watts",
+            "label": "Power supply 2 input power",
+            "value": 0,
+            "unit": "watt",
+            "component": "psu-ch-psu2"
+        },
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 210,
+            "unit": "watt",
+            "component": null
+        }
+    ],
+    "state": {
+        "readings": 1,
+        "main_chassis": "ch"
+    }
+}

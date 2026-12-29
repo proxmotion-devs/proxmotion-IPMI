@@ -1,0 +1,382 @@
+{
+    "GET /redfish/v1": {
+        "json": {
+            "@odata.id": "/redfish/v1",
+            "RedfishVersion": "1.17.0",
+            "Vendor": "Supermicro",
+            "Managers": { "@odata.id": "/redfish/v1/Managers" },
+            "Systems": { "@odata.id": "/redfish/v1/Systems" },
+            "Chassis": { "@odata.id": "/redfish/v1/Chassis" },
+            "Oem": {
+                "Supermicro": {}
+            }
+        }
+    },
+    "GET /redfish/v1/Managers": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Managers/1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Managers/1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Managers/1",
+            "Id": "1",
+            "Model": "ASPEED AST2600",
+            "FirmwareVersion": "01.03.09",
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Systems": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1",
+            "Id": "1",
+            "Manufacturer": "Supermicro",
+            "Model": "SYS-621U-TN12R (X13)",
+            "SerialNumber": "SYNSMX1301",
+            "HostName": "node04.lab.invalid",
+            "PowerState": "On",
+            "Status": { "State": "Enabled", "Health": "OK" },
+            "Bios": { "@odata.id": "/redfish/v1/Systems/1/Bios" },
+            "Processors": { "@odata.id": "/redfish/v1/Systems/1/Processors" },
+            "Memory": { "@odata.id": "/redfish/v1/Systems/1/Memory" },
+            "Storage": { "@odata.id": "/redfish/v1/Systems/1/Storage" }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Bios": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Bios",
+            "Id": "Bios",
+            "Attributes": {
+                "SystemBiosVersion": "1.5a"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Processors": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Processors",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/1/Processors/1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Processors/1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Processors/1",
+            "Id": "1",
+            "Socket": "CPU1",
+            "Manufacturer": "Intel(R) Corporation",
+            "Model": "Intel(R) Xeon(R) Gold 6430",
+            "ProcessorArchitecture": "x86",
+            "TotalCores": 32,
+            "TotalThreads": 64,
+            "MaxSpeedMHz": 3400,
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Memory": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Memory",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/1/Memory/DIMMA1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Memory/DIMMA1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Memory/DIMMA1",
+            "Id": "DIMMA1",
+            "DeviceLocator": "P1-DIMMA1",
+            "CapacityMiB": 65536,
+            "MemoryDeviceType": "DDR5",
+            "OperatingSpeedMhz": 4800,
+            "Manufacturer": "Micron",
+            "PartNumber": "MTC40F2046S1RC48BA1",
+            "SerialNumber": "SYNSMDDR51",
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage/NVMeSSD": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD",
+            "Id": "NVMeSSD",
+            "Name": "NVMe Subsystem",
+            "Status": { "State": "Enabled", "Health": "OK" },
+            "Controllers": { "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD/Controllers" },
+            "Drives": [
+                { "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD/Drives/NVMe0" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage/NVMeSSD/Controllers": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD/Controllers",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD/Controllers/0" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage/NVMeSSD/Controllers/0": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD/Controllers/0",
+            "Id": "0",
+            "Name": "Onboard NVMe Controller",
+            "Manufacturer": "Supermicro",
+            "Model": "PCIe Gen4 NVMe",
+            "FirmwareVersion": "2.0.1",
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Systems/1/Storage/NVMeSSD/Drives/NVMe0": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/Storage/NVMeSSD/Drives/NVMe0",
+            "Id": "NVMe0",
+            "Name": "NVMe Bay 0",
+            "Manufacturer": "Samsung",
+            "Model": "MZQL21T9HCJR-00A07",
+            "SerialNumber": "SYNSMNVME0",
+            "Revision": "GDC5602Q",
+            "Protocol": "NVMe",
+            "MediaType": "SSD",
+            "CapacityBytes": 2061584302080,
+            "PredictedMediaLifeLeftPercent": 100,
+            "FailurePredicted": false,
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Chassis": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Chassis/1" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1",
+            "Id": "1",
+            "ChassisType": "RackMount",
+            "Manufacturer": "Supermicro",
+            "Model": "SYS-621U-TN12R (X13)",
+            "SerialNumber": "SYNSMX1301",
+            "Status": { "State": "Enabled", "Health": "OK" },
+            "ThermalSubsystem": { "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem" },
+            "PowerSubsystem": { "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem" },
+            "EnvironmentMetrics": { "@odata.id": "/redfish/v1/Chassis/1/EnvironmentMetrics" },
+            "Sensors": { "@odata.id": "/redfish/v1/Chassis/1/Sensors" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/ThermalSubsystem": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem",
+            "Id": "ThermalSubsystem",
+            "Fans": { "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/ThermalSubsystem/Fans": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/Fan1" },
+                { "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/Fan2" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1/ThermalSubsystem/Fans/Fan1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/Fan1",
+            "Id": "Fan1",
+            "Name": "FAN1",
+            "PhysicalContext": "Fan",
+            "Model": "FAN-0181L4",
+            "SerialNumber": "SYNSMFAN1",
+            "Status": { "State": "Enabled", "Health": "OK" },
+            "SpeedPercent": {
+                "Reading": 55,
+                "DataSourceUri": "/redfish/v1/Chassis/1/Sensors/Fan1Tach"
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/ThermalSubsystem/Fans/Fan2": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/ThermalSubsystem/Fans/Fan2",
+            "Id": "Fan2",
+            "Name": "FAN2",
+            "PhysicalContext": "Fan",
+            "Status": { "State": "Enabled", "Health": "OK" },
+            "SpeedPercent": {
+                "Reading": 52
+            }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Sensors": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Sensors",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Chassis/1/Sensors/Fan1Tach" },
+                { "@odata.id": "/redfish/v1/Chassis/1/Sensors/InletTemp" },
+                { "@odata.id": "/redfish/v1/Chassis/1/Sensors/CPU1Temp" },
+                { "@odata.id": "/redfish/v1/Chassis/1/Sensors/12VRail" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Sensors/Fan1Tach": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Sensors/Fan1Tach",
+            "Id": "Fan1Tach",
+            "Name": "FAN1 Tach",
+            "ReadingType": "Rotational",
+            "ReadingUnits": "RPM",
+            "PhysicalContext": "Fan",
+            "Reading": 6100,
+            "Thresholds": {
+                "LowerCaution": { "Reading": 1200 },
+                "LowerCritical": { "Reading": 800 }
+            },
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Sensors/InletTemp": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Sensors/InletTemp",
+            "Id": "InletTemp",
+            "Name": "System Inlet",
+            "ReadingType": "Temperature",
+            "ReadingUnits": "Cel",
+            "PhysicalContext": "Intake",
+            "Reading": 21.5,
+            "Thresholds": {
+                "UpperCaution": { "Reading": 38 },
+                "UpperCritical": { "Reading": 43 },
+                "UpperFatal": { "Reading": 48 },
+                "LowerCaution": { "Reading": 5 }
+            },
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Sensors/CPU1Temp": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Sensors/CPU1Temp",
+            "Id": "CPU1Temp",
+            "Name": "CPU1 Temp",
+            "ReadingType": "Temperature",
+            "ReadingUnits": "Cel",
+            "PhysicalContext": "CPU",
+            "Reading": 54,
+            "Thresholds": {
+                "UpperCaution": { "Reading": 88 },
+                "UpperCritical": { "Reading": 95 }
+            },
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/Sensors/12VRail": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/Sensors/12VRail",
+            "Id": "12VRail",
+            "Name": "12V Rail",
+            "ReadingType": "Voltage",
+            "ReadingUnits": "V",
+            "Reading": 12.08,
+            "Status": { "State": "Enabled", "Health": "OK" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/EnvironmentMetrics": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/EnvironmentMetrics",
+            "Id": "EnvironmentMetrics",
+            "PowerWatts": { "Reading": 288.5 },
+            "EnergykWh": { "Reading": 912.4 }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/PowerSubsystem": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem",
+            "Id": "PowerSubsystem",
+            "PowerSupplyRedundancy": [
+                {
+                    "RedundancyType": "NPlusM",
+                    "MinNeededInGroup": 1,
+                    "Status": { "State": "Enabled", "Health": "OK" }
+                }
+            ],
+            "PowerSupplies": { "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies",
+            "Members": [
+                { "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU1" },
+                { "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU2" }
+            ]
+        }
+    },
+    "GET /redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU1": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU1",
+            "Id": "PSU1",
+            "Name": "PSU 1",
+            "Manufacturer": "Supermicro",
+            "Model": "PWS-1K23A-1R",
+            "SerialNumber": "SYNSMPSU1",
+            "FirmwareVersion": "1.4",
+            "PowerSupplyType": "AC",
+            "PowerCapacityWatts": 1200,
+            "Status": { "State": "Enabled", "Health": "OK" },
+            "Metrics": { "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU1/Metrics" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU1/Metrics": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU1/Metrics",
+            "Id": "Metrics",
+            "InputVoltage": { "Reading": 231 },
+            "InputPowerWatts": { "Reading": 146 },
+            "OutputPowerWatts": { "Reading": 133 }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU2": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU2",
+            "Id": "PSU2",
+            "Name": "PSU 2",
+            "Manufacturer": "Supermicro",
+            "Model": "PWS-1K23A-1R",
+            "SerialNumber": "SYNSMPSU2",
+            "FirmwareVersion": "1.4",
+            "PowerSupplyType": "AC",
+            "PowerCapacityWatts": 1200,
+            "Status": { "State": "Enabled", "Health": "OK" },
+            "Metrics": { "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU2/Metrics" }
+        }
+    },
+    "GET /redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU2/Metrics": {
+        "json": {
+            "@odata.id": "/redfish/v1/Chassis/1/PowerSubsystem/PowerSupplies/PSU2/Metrics",
+            "Id": "Metrics",
+            "InputVoltage": { "Reading": 231 },
+            "InputPowerWatts": { "Reading": 142.5 },
+            "OutputPowerWatts": { "Reading": 129.5 }
+        }
+    }
+}
