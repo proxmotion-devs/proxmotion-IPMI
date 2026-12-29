@@ -115,6 +115,14 @@
                 "Controller": "EXAMPLE RAID"
             },
             "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "unknown",
+            "details": {},
+            "problem": "Some parts did not answer or were beyond the limits of one reading. What is missing here may still exist."
         }
     ],
     "metrics": [],

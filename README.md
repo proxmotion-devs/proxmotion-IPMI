@@ -2,7 +2,7 @@
 
 Read-only [Proxmotion](https://github.com/proxmotion-devs/proxmotion) panel extension (`hardware-monitor`, Extension API `1.0`, panel `>=1.1.0 <2.0.0`) that reads server management controllers (BMC): over HTTPS/Redfish using HTTP Basic authentication, or through the web interface of an IBM/Lenovo IMM2, which has no Redfish.
 
-On a Redfish controller the extension sends only `GET` requests under `/redfish/v1` (at most 115 requests per reading, using `$expand` only when advertised by the Redfish service root). On an IMM2 it signs in (`POST /data/login`, the only `POST` it may send), reads two pages and signs out again. It never performs power actions or configuration changes.
+On a Redfish controller the extension sends only `GET` requests under `/redfish/v1` (at most 115 requests per reading, using `$expand` only when advertised by the Redfish service root). On an IMM2 it signs in (`POST /data/login`, the only `POST` it may send), reads six pages and signs out again. It never performs power actions or configuration changes.
 
 ## What it reads
 
@@ -38,16 +38,21 @@ Data quality rules enforced during collection:
 | Lenovo XCC and XCC2 | ThinkSystem | [Any documented one](https://pubs.lenovo.com/xcc-restapi/) | Redfish | Documentation | `xcc` |
 | Supermicro | [X10 and H11 or newer](https://www.supermicro.com/en/solutions/management-software/redfish) | Depends on the board; Redfish may need the licence `SFT-OOB-LIC` or `SFT-DCMS-SINGLE` | Redfish | Documentation | `modern-subsystems` (not specific to it) |
 | Other DMTF Redfish | | 1.0 or newer | Redfish, links followed from `/redfish/v1` | Documentation | `modern-subsystems` |
-| IBM/Lenovo IMM2 | System x M4 and M5 | Unknown; needs the web interface | Web interface, see below | Published clients | `imm2` |
+| IBM/Lenovo IMM2 | System x M4 and M5 | Unknown; needs the web interface | Web interface, see below | Answers of an x3650 M4, seen in its web interface; the extension itself has not signed in to one yet | `imm2-x3650m4`, `imm2` |
 
 ### IBM/Lenovo IMM2
 
-[The interfaces documented for IMM2](https://lenovopress.lenovo.com/tips0849) are IPMI, SNMP and CIM, not Redfish, and an extension can speak only HTTP(S). What its web interface answers to published clients is little, so an IMM2 gives **only**:
+[The interfaces documented for IMM2](https://lenovopress.lenovo.com/tips0849) are IPMI, SNMP and CIM, not Redfish, and an extension can speak only HTTP(S). Its web interface has no documented API. From it the extension reads:
 
 - the health of each group of parts: cooling, power modules, disks, processors, memory, system and adapters;
+- the **power** drawn from the mains (AC), which *Energy* counts, and the DC power behind the power supplies;
+- the **temperatures** with their limits, converted from Fahrenheit;
+- each **fan** with its speed, and each **power supply** with its part and serial number and capacity;
 - the disks behind a RAID controller: slot, model and firmware. Their health is known only for all of them together.
 
-It gives **no** temperatures, fan speeds, power, energy, serial numbers or single failed parts. So *Energy* stays empty for it, and the panel cannot tell when the server behind the address was replaced. A firmware that answers in another form is reported as such instead of being guessed at. It needs panel 1.1.0-beta.21 or newer.
+An IMM2 keeps no energy meter that is read here, so consumption is estimated from the power of each reading. Voltages and the event log are not read. The serial number of the server is not read either, so the panel cannot tell when the server behind the address was replaced.
+
+An IMM2 can be slow: an x3650 M4 took a minute for its temperatures and up to three seconds for every other page. The temperatures are therefore read last and get 90 seconds. That needs panel 1.1.0; an older one waits 20 seconds for a page, so the temperatures are usually missing there and *Reading* says so. A page that does not answer in time is left out in the same way; only the sign-in and the health of the groups must answer. A firmware that answers in another form is reported as such instead of being guessed at. It needs panel 1.1.0-beta.21 or newer.
 
 ### Not supported
 
@@ -108,7 +113,7 @@ From a Proxmotion panel directory (`>=1.1.0`):
 
 ```bash
 php artisan extensions:pack /path/to/ext-ipmi --out=./dist
-php artisan extensions:check ./dist/hardware-monitor-0.3.0.proxext
+php artisan extensions:check ./dist/hardware-monitor-0.4.0.proxext
 ```
 
 The package has no signature of its own. Panels accept it only while the signed extension catalog of Proxmotion lists its digest, so install it from *Extensions → Catalog* (panel 1.1.0-beta.20 or newer).

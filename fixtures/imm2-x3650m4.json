@@ -1,0 +1,396 @@
+{
+    "GET /designs/imm/index.php": {
+        "status": 200,
+        "headers": {
+            "content-type": "text/html"
+        },
+        "body": "<html><head><title>Integrated Management Module II</title><script src=\"/designs/imm/js/login.js\"></script></head></html>"
+    },
+    "POST /data/login": {
+        "headers": {
+            "content-type": "text/json",
+            "set-cookie": "_appwebSessionId_=synthetic1; path=/; httponly; secure"
+        },
+        "json": {
+            "status": "ok",
+            "authResult": "0",
+            "forwardUrl": "index-console.php",
+            "errorMsg": "",
+            "token2_name": "ST2",
+            "token2_value": "synthetic2"
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_status_hardware.php": {
+        "json": {
+            "items": [
+                {
+                    "hardware_health": [
+                        {
+                            "id": 1,
+                            "type": "Cooling Devices",
+                            "status": "Normal",
+                            "count": 8
+                        },
+                        {
+                            "id": 2,
+                            "type": "Power Modules",
+                            "status": "Normal",
+                            "count": 16
+                        },
+                        {
+                            "id": 3,
+                            "type": "Disks",
+                            "status": "Normal",
+                            "count": 2
+                        },
+                        {
+                            "id": 4,
+                            "type": "Processors",
+                            "status": "Normal",
+                            "count": 6
+                        },
+                        {
+                            "id": 5,
+                            "type": "Memory",
+                            "status": "Normal",
+                            "count": 55
+                        },
+                        {
+                            "id": 6,
+                            "type": "System",
+                            "status": "Normal",
+                            "count": 1
+                        },
+                        {
+                            "id": 7,
+                            "type": "Adapters",
+                            "status": "Normal",
+                            "count": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/power-allocation.php": {
+        "json": {
+            "items": [
+                {
+                    "power_meter_status": 0,
+                    "power_meter_accuracy": 5,
+                    "total_dc_power_available": 900,
+                    "power_allocated": 500,
+                    "power_available": 900,
+                    "total_ac_power_in_use": 174,
+                    "total_dc_power_in_use": 141,
+                    "thermal_output": 481,
+                    "consumptionCPU": 62,
+                    "consumptionMemory": 42,
+                    "consumptionCooling": 0,
+                    "consumptionOther": 37,
+                    "consumptionRemaining": 359
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_props_environ_tmp.php": {
+        "json": {
+            "items": [
+                {
+                    "temps": [
+                        {
+                            "temps.id": 1,
+                            "temps.source": "PCH Temp",
+                            "temps.value": "111.2",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "217.4",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "208.4",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "199.4"
+                        },
+                        {
+                            "temps.id": 2,
+                            "temps.source": "Ambient Temp",
+                            "temps.value": "60.8",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "122.0",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "114.8",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "109.4"
+                        },
+                        {
+                            "temps.id": 3,
+                            "temps.source": "CPU 1 Temp",
+                            "temps.value": "89.6",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "N/A",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "N/A",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "N/A"
+                        },
+                        {
+                            "temps.id": 4,
+                            "temps.source": "CPU 2 Temp",
+                            "temps.value": "86.0",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "N/A",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "N/A",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "N/A"
+                        },
+                        {
+                            "temps.id": 5,
+                            "temps.source": "PCI Riser 1 Temp",
+                            "temps.value": "73.4",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "185.0",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "176.0",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "158.0"
+                        },
+                        {
+                            "temps.id": 6,
+                            "temps.source": "PCI Riser 2 Temp",
+                            "temps.value": "73.4",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "185.0",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "176.0",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "158.0"
+                        },
+                        {
+                            "temps.id": 7,
+                            "temps.source": "Mezz Card Temp",
+                            "temps.value": "Unavailable",
+                            "temps.status": "Unknown",
+                            "temps.fatal_lower_threshold": "Unavailable",
+                            "temps.fatal_upper_threshold": "Unavailable",
+                            "temps.critical_lower_threshold": "Unavailable",
+                            "temps.critical_upper_threshold": "Unavailable",
+                            "temps.noncritical_lower_threshold": "Unavailable",
+                            "temps.noncritical_upper_threshold": "Unavailable"
+                        },
+                        {
+                            "temps.id": 8,
+                            "temps.source": "CPU1 VR Temp",
+                            "temps.value": "77.0",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "257.0",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "248.0",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "230.0"
+                        },
+                        {
+                            "temps.id": 9,
+                            "temps.source": "CPU2 VR Temp",
+                            "temps.value": "78.8",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "257.0",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "248.0",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "230.0"
+                        },
+                        {
+                            "temps.id": 10,
+                            "temps.source": "DIMM AB VR Temp",
+                            "temps.value": "73.4",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "257.0",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "248.0",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "230.0"
+                        },
+                        {
+                            "temps.id": 11,
+                            "temps.source": "DIMM CD VR Temp",
+                            "temps.value": "69.8",
+                            "temps.status": "Normal",
+                            "temps.fatal_lower_threshold": "N/A",
+                            "temps.fatal_upper_threshold": "257.0",
+                            "temps.critical_lower_threshold": "N/A",
+                            "temps.critical_upper_threshold": "248.0",
+                            "temps.noncritical_lower_threshold": "N/A",
+                            "temps.noncritical_upper_threshold": "230.0"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_cooling.php": {
+        "json": {
+            "items": [
+                {
+                    "cooling": [
+                        {
+                            "cooling.name": 0,
+                            "cooling.fan": "Fan 1A Tach",
+                            "cooling.speed_rpm": 4514,
+                            "cooling.speed_percent": 47,
+                            "cooling.status": "Normal",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 64
+                        },
+                        {
+                            "cooling.name": 1,
+                            "cooling.fan": "Fan 1B Tach",
+                            "cooling.speed_rpm": 3840,
+                            "cooling.speed_percent": 47,
+                            "cooling.status": "Normal",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 65
+                        },
+                        {
+                            "cooling.name": 2,
+                            "cooling.fan": "Fan 2A Tach",
+                            "cooling.speed_rpm": 4810,
+                            "cooling.speed_percent": 50,
+                            "cooling.status": "Normal",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 66
+                        },
+                        {
+                            "cooling.name": 3,
+                            "cooling.fan": "Fan 2B Tach",
+                            "cooling.speed_rpm": 0,
+                            "cooling.speed_percent": 0,
+                            "cooling.status": "Critical",
+                            "cooling.health_message": "",
+                            "cooling.health_date": "",
+                            "cooling.health_event_id": "",
+                            "cooling.sensor_number": 67
+                        }
+                    ],
+                    "cooling_events": []
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_power_supplies.php": {
+        "json": {
+            "items": [
+                {
+                    "power": [
+                        {
+                            "power.name": 0,
+                            "power.status": "Normal",
+                            "power.rated_power": 0,
+                            "power.part_number": "Unknown",
+                            "power.fru_number": "Unknown",
+                            "power.serial_number": "Unknown",
+                            "power.serial_number_prefix": "Unknown",
+                            "power.manuf_id": "Unknown",
+                            "power.on_duration": 100,
+                            "power.power_cycles": 5,
+                            "power.power_errors": 0,
+                            "power.health_message": ""
+                        },
+                        {
+                            "power.name": 1,
+                            "power.status": "Normal",
+                            "power.rated_power": 750,
+                            "power.part_number": "00EX001",
+                            "power.fru_number": "00EX001",
+                            "power.serial_number": "EXAMPLE1",
+                            "power.serial_number_prefix": "Unknown",
+                            "power.manuf_id": "ACME",
+                            "power.on_duration": 100,
+                            "power.power_cycles": 5,
+                            "power.power_errors": 0,
+                            "power.health_message": ""
+                        },
+                        {
+                            "power.name": 2,
+                            "power.status": "Normal",
+                            "power.rated_power": 750,
+                            "power.part_number": "00EX001",
+                            "power.fru_number": "00EX001",
+                            "power.serial_number": "EXAMPLE2",
+                            "power.serial_number_prefix": "Unknown",
+                            "power.manuf_id": "ACME",
+                            "power.on_duration": 100,
+                            "power.power_cycles": 5,
+                            "power.power_errors": 0,
+                            "power.health_message": ""
+                        }
+                    ],
+                    "power_events": [],
+                    "power_errors": []
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/raid_alldevices.php": {
+        "json": {
+            "identifier": "storage.id",
+            "items": [
+                {
+                    "storage.id": "c_1",
+                    "storage.healthStatus": 0,
+                    "storage.vpd.productName": "EXAMPLE RAID",
+                    "children": [
+                        {
+                            "storage.id": "d_0-0_5",
+                            "storage.healthStatus": 2,
+                            "storage.capacity": "1788.496",
+                            "storage.vpd.productName": "EXAMPLE SSD         ",
+                            "storage.vpd.serialNo": "EXAMPLE1            EXAMPLE SSD",
+                            "storage.slotNo": 0,
+                            "storage.temperature": 0,
+                            "storage.firmwares": [
+                                {
+                                    "firmwareName": "Drive",
+                                    "versionStr": "6A0"
+                                }
+                            ]
+                        },
+                        {
+                            "storage.id": "d_0-7_4",
+                            "storage.healthStatus": 2,
+                            "storage.capacity": "223.571",
+                            "storage.vpd.productName": "EXAMPLE240          ",
+                            "storage.vpd.serialNo": "EXAMPLE2",
+                            "storage.slotNo": 7,
+                            "storage.temperature": 21,
+                            "storage.firmwares": [
+                                {
+                                    "firmwareName": "Drive",
+                                    "versionStr": "1A0"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "GET /data/logout": {
+        "json": {
+            "status": "ok"
+        }
+    }
+}

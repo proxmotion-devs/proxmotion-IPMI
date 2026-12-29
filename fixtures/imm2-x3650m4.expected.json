@@ -1,0 +1,426 @@
+{
+    "device": {
+        "vendor": "IBM"
+    },
+    "metrics": [
+        {
+            "key": "power.input_watts",
+            "label": "Input power",
+            "value": 174,
+            "unit": "watt",
+            "component": null
+        },
+        {
+            "key": "power.dc_output_watts",
+            "label": "DC output power",
+            "value": 141,
+            "unit": "watt",
+            "component": null
+        },
+        {
+            "key": "temp-pch-temp.celsius",
+            "label": "Temperature 1",
+            "value": 44,
+            "unit": "celsius",
+            "component": "temp-pch-temp"
+        },
+        {
+            "key": "temp-ambient-temp.celsius",
+            "label": "Ambient temperature",
+            "value": 16,
+            "unit": "celsius",
+            "component": "temp-ambient-temp"
+        },
+        {
+            "key": "temp-cpu-1-temp.celsius",
+            "label": "CPU 1 temperature",
+            "value": 32,
+            "unit": "celsius",
+            "component": "temp-cpu-1-temp"
+        },
+        {
+            "key": "temp-cpu-2-temp.celsius",
+            "label": "CPU 2 temperature",
+            "value": 30,
+            "unit": "celsius",
+            "component": "temp-cpu-2-temp"
+        },
+        {
+            "key": "temp-pci-riser-1-temp.celsius",
+            "label": "Temperature 5",
+            "value": 23,
+            "unit": "celsius",
+            "component": "temp-pci-riser-1-temp"
+        },
+        {
+            "key": "temp-pci-riser-2-temp.celsius",
+            "label": "Temperature 6",
+            "value": 23,
+            "unit": "celsius",
+            "component": "temp-pci-riser-2-temp"
+        },
+        {
+            "key": "temp-cpu1-vr-temp.celsius",
+            "label": "Temperature 7",
+            "value": 25,
+            "unit": "celsius",
+            "component": "temp-cpu1-vr-temp"
+        },
+        {
+            "key": "temp-cpu2-vr-temp.celsius",
+            "label": "Temperature 8",
+            "value": 26,
+            "unit": "celsius",
+            "component": "temp-cpu2-vr-temp"
+        },
+        {
+            "key": "temp-dimm-ab-vr-temp.celsius",
+            "label": "Memory temperature",
+            "value": 23,
+            "unit": "celsius",
+            "component": "temp-dimm-ab-vr-temp"
+        },
+        {
+            "key": "temp-dimm-cd-vr-temp.celsius",
+            "label": "Memory temperature 2",
+            "value": 21,
+            "unit": "celsius",
+            "component": "temp-dimm-cd-vr-temp"
+        },
+        {
+            "key": "fan-fan-1a-tach.rpm",
+            "label": "Fan 1",
+            "value": 4514,
+            "unit": "rpm",
+            "component": "fan-fan-1a-tach"
+        },
+        {
+            "key": "fan-fan-1b-tach.rpm",
+            "label": "Fan 2",
+            "value": 3840,
+            "unit": "rpm",
+            "component": "fan-fan-1b-tach"
+        },
+        {
+            "key": "fan-fan-2a-tach.rpm",
+            "label": "Fan 3",
+            "value": 4810,
+            "unit": "rpm",
+            "component": "fan-fan-2a-tach"
+        },
+        {
+            "key": "fan-fan-2b-tach.rpm",
+            "label": "Fan 4",
+            "value": 0,
+            "unit": "rpm",
+            "component": "fan-fan-2b-tach"
+        }
+    ],
+    "components": [
+        {
+            "kind": "system",
+            "id": "bmc",
+            "label": "Management controller",
+            "health": "ok",
+            "details": {
+                "Controller": "IBM IMM2"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "imm2-cooling-devices",
+            "label": "Cooling",
+            "health": "ok",
+            "details": {
+                "Name": "Cooling Devices",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "imm2-power-modules",
+            "label": "Power modules",
+            "health": "ok",
+            "details": {
+                "Name": "Power Modules",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "imm2-disks",
+            "label": "Disks",
+            "health": "ok",
+            "details": {
+                "Name": "Disks",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "cpu",
+            "id": "imm2-processors",
+            "label": "Processors",
+            "health": "ok",
+            "details": {
+                "Name": "Processors",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "memory",
+            "id": "imm2-memory",
+            "label": "Memory",
+            "health": "ok",
+            "details": {
+                "Name": "Memory",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "imm2-system",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Name": "System",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "other",
+            "id": "imm2-adapters",
+            "label": "Adapters",
+            "health": "ok",
+            "details": {
+                "Name": "Adapters",
+                "Status": "Normal"
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-pch-temp",
+            "label": "Temperature 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "PCH Temp",
+                "Upper warning (°C)": 93,
+                "Upper critical (°C)": 98,
+                "Upper fatal (°C)": 103
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-ambient-temp",
+            "label": "Ambient temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "Ambient Temp",
+                "Upper warning (°C)": 43,
+                "Upper critical (°C)": 46,
+                "Upper fatal (°C)": 50
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-cpu-1-temp",
+            "label": "CPU 1 temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU 1 Temp"
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-cpu-2-temp",
+            "label": "CPU 2 temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU 2 Temp"
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-pci-riser-1-temp",
+            "label": "Temperature 5",
+            "health": "ok",
+            "details": {
+                "Sensor": "PCI Riser 1 Temp",
+                "Upper warning (°C)": 70,
+                "Upper critical (°C)": 80,
+                "Upper fatal (°C)": 85
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-pci-riser-2-temp",
+            "label": "Temperature 6",
+            "health": "ok",
+            "details": {
+                "Sensor": "PCI Riser 2 Temp",
+                "Upper warning (°C)": 70,
+                "Upper critical (°C)": 80,
+                "Upper fatal (°C)": 85
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-cpu1-vr-temp",
+            "label": "Temperature 7",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU1 VR Temp",
+                "Upper warning (°C)": 110,
+                "Upper critical (°C)": 120,
+                "Upper fatal (°C)": 125
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-cpu2-vr-temp",
+            "label": "Temperature 8",
+            "health": "ok",
+            "details": {
+                "Sensor": "CPU2 VR Temp",
+                "Upper warning (°C)": 110,
+                "Upper critical (°C)": 120,
+                "Upper fatal (°C)": 125
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-dimm-ab-vr-temp",
+            "label": "Memory temperature",
+            "health": "ok",
+            "details": {
+                "Sensor": "DIMM AB VR Temp",
+                "Upper warning (°C)": 110,
+                "Upper critical (°C)": 120,
+                "Upper fatal (°C)": 125
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-dimm-cd-vr-temp",
+            "label": "Memory temperature 2",
+            "health": "ok",
+            "details": {
+                "Sensor": "DIMM CD VR Temp",
+                "Upper warning (°C)": 110,
+                "Upper critical (°C)": 120,
+                "Upper fatal (°C)": 125
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-1a-tach",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 1A Tach"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-1b-tach",
+            "label": "Fan 2",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 1B Tach"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-2a-tach",
+            "label": "Fan 3",
+            "health": "ok",
+            "details": {
+                "Sensor": "Fan 2A Tach"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-fan-2b-tach",
+            "label": "Fan 4",
+            "health": "critical",
+            "details": {
+                "Sensor": "Fan 2B Tach"
+            },
+            "problem": "The fan has failed or crossed a critical threshold."
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "ACME",
+                "Part number": "00EX001",
+                "Serial number": "EXAMPLE1",
+                "Capacity (W)": 750
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-2",
+            "label": "Power supply 2",
+            "health": "ok",
+            "details": {
+                "Manufacturer": "ACME",
+                "Part number": "00EX001",
+                "Serial number": "EXAMPLE2",
+                "Capacity (W)": 750
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-0",
+            "label": "Drive 1",
+            "health": "unknown",
+            "details": {
+                "Slot": 0,
+                "Model": "EXAMPLE SSD",
+                "Firmware": "6A0",
+                "Controller": "EXAMPLE RAID"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-7",
+            "label": "Drive 2",
+            "health": "unknown",
+            "details": {
+                "Slot": 7,
+                "Model": "EXAMPLE240",
+                "Firmware": "1A0",
+                "Controller": "EXAMPLE RAID"
+            },
+            "problem": null
+        }
+    ],
+    "state": [],
+    "events": null
+}

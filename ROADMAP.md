@@ -11,7 +11,7 @@ No implementation or release dates are approved. Each milestone ends with a revi
 ## M1 · Validate device capabilities
 
 - [ ] Start with Dell R630 / iDRAC8 and IBM x3650 M4 / IMM2. Add an HPE iLO pilot when available.
-  The IMM2 reader and the model table are written from published clients and documentation; both servers still have to be read.
+  The answers of an x3650 M4 were compared in its web interface (2026-12-29) and are the fixture `imm2-x3650m4`; both servers still have to be read by the extension.
 - [ ] Compare API readings with the controller display. Record firmware, license, units and unavailable fields.
 - [ ] Prepare anonymized fixtures for routine automated checks. Keep live hardware checks opt-in and limited to authorized lab controllers. *(Synthetic fixtures written from public Redfish schemas are in `fixtures/`; anonymized captures from real controllers remain pending.)*
 

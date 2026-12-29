@@ -23,6 +23,8 @@ const ALLOWED_HEALTH = ['ok', 'warning', 'critical', 'unknown'];
 const IMM2_REQUESTS = [
     'GET /designs/imm/index.php', 'POST /data/login', 'GET /designs/imm/dataproviders/imm_status_hardware.php',
     'GET /designs/imm/dataproviders/raid_alldevices.php', 'GET /data/logout',
+    'GET /designs/imm/dataproviders/power-allocation.php', 'GET /designs/imm/dataproviders/imm_props_environ_tmp.php',
+    'GET /designs/imm/dataproviders/imm_cooling.php', 'GET /designs/imm/dataproviders/imm_power_supplies.php',
 ];
 
 const WHOLE_EXTENSIONS = ['Core', 'json', 'pcre', 'date', 'hash', 'random', 'SPL'];
@@ -205,7 +207,7 @@ function validateManifest(array $manifest, array &$failures): array
         'format' => 1,
         'id' => 'hardware-monitor',
         'name' => 'Hardware monitor',
-        'version' => '0.3.0',
+        'version' => '0.4.0',
         'publisher' => 'proxmotion-devs',
         'api' => '1.0',
         'namespace' => 'Proxmotion\\HardwareMonitor',
