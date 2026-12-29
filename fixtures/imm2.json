@@ -1,0 +1,112 @@
+{
+    "GET /designs/imm/index.php": {
+        "status": 200,
+        "headers": {
+            "content-type": "text/html"
+        },
+        "body": "<html><head><title>Integrated Management Module II</title><script src=\"/designs/imm/js/login.js\"></script></head></html>"
+    },
+    "POST /data/login": {
+        "headers": {
+            "content-type": "text/json",
+            "set-cookie": "_appwebSessionId_=synthetic1; path=/; httponly; secure"
+        },
+        "json": {
+            "status": "ok",
+            "authResult": "0",
+            "forwardUrl": "index-console.php",
+            "errorMsg": "",
+            "token2_name": "ST2",
+            "token2_value": "synthetic2"
+        }
+    },
+    "GET /designs/imm/dataproviders/imm_status_hardware.php": {
+        "json": {
+            "items": [
+                {
+                    "hardware_health": [
+                        {
+                            "id": 1,
+                            "type": "Cooling Devices",
+                            "status": "Normal",
+                            "count": 16
+                        },
+                        {
+                            "id": 2,
+                            "type": "Power Modules",
+                            "status": "Critical",
+                            "count": 17
+                        },
+                        {
+                            "id": 3,
+                            "type": "Disks",
+                            "status": "Normal",
+                            "count": 2
+                        },
+                        {
+                            "id": 4,
+                            "type": "Processors",
+                            "status": "Normal",
+                            "count": 6
+                        },
+                        {
+                            "id": 5,
+                            "type": "Memory",
+                            "status": "Warning",
+                            "count": 53
+                        },
+                        {
+                            "id": 6,
+                            "type": "System",
+                            "status": "Normal",
+                            "count": 1
+                        },
+                        {
+                            "id": 7,
+                            "type": "Adapters",
+                            "status": "Unavailable",
+                            "count": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "GET /designs/imm/dataproviders/raid_alldevices.php": {
+        "json": {
+            "items": [
+                {
+                    "storage.vpd.productName": "EXAMPLE RAID",
+                    "children": [
+                        {
+                            "storage.slotNo": 0,
+                            "storage.vpd.productName": "EXAMPLE300  ",
+                            "storage.firmwares": [
+                                {
+                                    "versionStr": "A1"
+                                }
+                            ]
+                        },
+                        {
+                            "storage.slotNo": 1,
+                            "storage.vpd.productName": "EXAMPLE300  ",
+                            "storage.firmwares": [
+                                {
+                                    "versionStr": "A1"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "storage.vpd.productName": "EXAMPLE HBA"
+                }
+            ]
+        }
+    },
+    "GET /data/logout": {
+        "json": {
+            "status": "ok"
+        }
+    }
+}

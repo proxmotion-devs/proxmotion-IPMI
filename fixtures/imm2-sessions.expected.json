@@ -1,0 +1,4 @@
+{
+    "error": "failed",
+    "message": "The IMM2 has no free session. Sign out of its web interface or wait until old sessions end."
+}

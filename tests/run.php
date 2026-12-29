@@ -20,6 +20,11 @@ const ALLOWED_KINDS = [
 
 const ALLOWED_HEALTH = ['ok', 'warning', 'critical', 'unknown'];
 
+const IMM2_REQUESTS = [
+    'GET /designs/imm/index.php', 'POST /data/login', 'GET /designs/imm/dataproviders/imm_status_hardware.php',
+    'GET /designs/imm/dataproviders/raid_alldevices.php', 'GET /data/logout',
+];
+
 const WHOLE_EXTENSIONS = ['Core', 'json', 'pcre', 'date', 'hash', 'random', 'SPL'];
 
 const ALLOWED_FUNCTIONS = 'krsort ksort count sizeof natsort natcasesort asort arsort sort rsort usort uasort uksort end prev next reset current key min max '
@@ -199,8 +204,8 @@ function validateManifest(array $manifest, array &$failures): array
     $expectedValues = [
         'format' => 1,
         'id' => 'hardware-monitor',
-        'name' => 'Hardware monitor (Redfish)',
-        'version' => '0.1.0',
+        'name' => 'Hardware monitor',
+        'version' => '0.2.0',
         'publisher' => 'proxmotion-devs',
         'api' => '1.0',
         'namespace' => 'Proxmotion\\HardwareMonitor',
@@ -254,11 +259,11 @@ function validateManifest(array $manifest, array &$failures): array
 
             continue;
         }
-        if ($parsed['method'] !== 'GET') {
-            $failures[] = "extension.json must not allow {$parsed['method']} requests ({$rawRule}).";
+        if (! str_starts_with($parsed['pattern'], '/redfish/v1') && ! in_array($rawRule, IMM2_REQUESTS, true)) {
+            $failures[] = "extension.json request must stay under /redfish/v1 or be one of the IMM2 requests ({$rawRule}).";
         }
-        if (! str_starts_with($parsed['pattern'], '/redfish/v1')) {
-            $failures[] = "extension.json request must stay under /redfish/v1 ({$rawRule}).";
+        if ($parsed['method'] !== 'GET' && $rawRule !== 'POST /data/login') {
+            $failures[] = "extension.json must not allow {$parsed['method']} requests ({$rawRule}).";
         }
         $rules[] = $parsed;
     }

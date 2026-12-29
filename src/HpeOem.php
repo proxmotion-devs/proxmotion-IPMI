@@ -139,13 +139,13 @@ final class HpeOem
     public static function readSmartStorage(RedfishClient $client, CollectorContext $ctx, array $system, string $systemScope): bool
     {
         $oem = self::oemBlock($system);
-        $smartLink = $oem['Links']['SmartStorage'] ?? $oem['SmartStorage'] ?? null;
+        $smartLink = $oem['Links']['SmartStorage'] ?? $oem['links']['SmartStorage'] ?? $oem['SmartStorage'] ?? null;
         $smart = $client->get($smartLink);
         if ($smart === null) {
             return false;
         }
 
-        $controllers = $client->members($smart['Links']['ArrayControllers'] ?? $smart['ArrayControllers'] ?? null);
+        $controllers = $client->members($smart['Links']['ArrayControllers'] ?? $smart['links']['ArrayControllers'] ?? $smart['ArrayControllers'] ?? null);
         $added = false;
 
         foreach ($controllers as $controller) {
@@ -179,7 +179,7 @@ final class HpeOem
             });
             $added = true;
 
-            foreach ($client->members($controller['Links']['LogicalDrives'] ?? $controller['LogicalDrives'] ?? null) as $logical) {
+            foreach ($client->members($controller['Links']['LogicalDrives'] ?? $controller['links']['LogicalDrives'] ?? $controller['LogicalDrives'] ?? null) as $logical) {
                 if (Status::isAbsent($logical) || ! $ctx->markSeen('volume', $logical['@odata.id'] ?? null)) {
                     continue;
                 }
@@ -204,7 +204,7 @@ final class HpeOem
                 });
             }
 
-            foreach ($client->members($controller['Links']['PhysicalDrives'] ?? $controller['PhysicalDrives'] ?? null) as $disk) {
+            foreach ($client->members($controller['Links']['PhysicalDrives'] ?? $controller['links']['PhysicalDrives'] ?? $controller['PhysicalDrives'] ?? null) as $disk) {
                 if (Status::isAbsent($disk)) {
                     continue;
                 }

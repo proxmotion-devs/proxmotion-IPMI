@@ -40,11 +40,16 @@ final class RedfishClient
     {
         $this->requests++;
         $response = $this->device->get('/redfish/v1', ['Accept' => 'application/json']);
+        // HPE iLO sends every path without a slash at the end to the one with it.
+        if ($response->status >= 300 && $response->status < 400 && self::normalizeLink($response->headers['location'] ?? null) === '/redfish/v1/') {
+            $this->requests++;
+            $response = $this->device->get('/redfish/v1/', ['Accept' => 'application/json']);
+        }
 
         if ($response->status === 404
             || ($response->status >= 300 && $response->status < 400)
             || in_array($response->status, [400, 405, 406, 410, 501], true)) {
-            throw new CollectFailed('This controller does not expose Redfish (for example IBM IMM2) and is not supported yet.');
+            throw new NoRedfish;
         }
 
         if (! $response->ok()) {
@@ -53,7 +58,7 @@ final class RedfishClient
 
         $data = json_decode($response->body, true, 64);
         if (! is_array($data) || ! self::looksLikeRedfishRoot($data)) {
-            throw new CollectFailed('This controller does not expose Redfish (for example IBM IMM2) and is not supported yet.');
+            throw new NoRedfish;
         }
 
         if (self::normalizeLink($data['Systems'] ?? null) === null

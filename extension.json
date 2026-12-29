@@ -1,19 +1,19 @@
 {
     "format": 1,
     "id": "hardware-monitor",
-    "name": "Hardware monitor (Redfish)",
-    "version": "0.1.0",
+    "name": "Hardware monitor",
+    "version": "0.2.0",
     "publisher": "proxmotion-devs",
     "api": "1.0",
     "namespace": "Proxmotion\\HardwareMonitor",
     "description": {
-        "en": "Read-only hardware, sensor, storage and energy monitoring for server management controllers (BMC) over Redfish.",
-        "tr": "Sunucu yönetim denetleyicileri (BMC) için Redfish üzerinden salt okunur donanım, sensör, depolama ve enerji izleme."
+        "en": "Read-only hardware, sensor, storage and energy monitoring for server management controllers (BMC) over Redfish, and of hardware health on IBM IMM2.",
+        "tr": "Sunucu yönetim denetleyicileri (BMC) için Redfish üzerinden salt okunur donanım, sensör, depolama ve enerji izleme; IBM IMM2'de donanım sağlığı."
     },
     "category": "hardware",
     "notes": {
-        "en": "Initial Redfish hardware monitoring extension covering inventory, thermal sensors, power supplies, input power, cumulative energy and storage.",
-        "tr": "Envanter, sıcaklık ve fan sensörleri, güç kaynakları, giriş gücü, toplam enerji ve depolama izlemeyi kapsayan ilk Redfish donanım izleme eklentisi."
+        "en": "Reads the hardware health and the disks of IBM IMM2, which has no Redfish, and finds the Redfish service of HPE iLO behind its redirect. It asks for five more requests: the sign-in, two pages and the sign-out of an IMM2. IMM2 needs panel 1.1.0-beta.21 or newer.",
+        "tr": "Redfish sunmayan IBM IMM2 denetleyicilerinin donanım sağlığını ve disklerini okur; HPE iLO'nun yönlendirmesinin ardındaki Redfish hizmetini bulur. Beş yeni istek ister: IMM2'de oturum açma, iki sayfa ve oturumu kapatma. IMM2 için panel 1.1.0-beta.21 veya yenisi gerekir."
     },
     "panel": ">=1.1.0 <2.0.0",
     "dependencies": {},
@@ -25,7 +25,12 @@
     "requests": [
         "GET /redfish/v1",
         "GET /redfish/v1/*",
-        "GET /redfish/v1/*?$expand=*"
+        "GET /redfish/v1/*?$expand=*",
+        "GET /designs/imm/index.php",
+        "POST /data/login",
+        "GET /designs/imm/dataproviders/imm_status_hardware.php",
+        "GET /designs/imm/dataproviders/raid_alldevices.php",
+        "GET /data/logout"
     ],
     "settings": [],
     "interval_seconds": 300,

@@ -2,8 +2,12 @@
     "GET /redfish/v1": {
         "status": 200,
         "headers": {
-            "content-type": "text/html; charset=utf-8"
+            "content-type": "text/html"
         },
-        "body": "<!DOCTYPE html><html><head><title>Integrated Management Module II</title></head><body><form action=\"/data/login\">IMM2 Sign In</form></body></html>"
+        "body": "<html><head><title>Sign in</title></head></html>"
+    },
+    "POST /data/login": {
+        "status": 200,
+        "body": "must never be asked"
     }
 }

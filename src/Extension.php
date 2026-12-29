@@ -15,7 +15,18 @@ final class Extension implements DeviceExtension
     public function collect(Device $device): Observation
     {
         $client = new RedfishClient($device);
-        $root = $client->fetchServiceRoot();
+        try {
+            $root = $client->fetchServiceRoot();
+        } catch (NoRedfish|AccessDenied $e) {
+            $imm2 = new Imm2Reader($device);
+            if (! $imm2->answers()) {
+                throw $e instanceof AccessDenied ? $e : new CollectFailed('This controller does not offer Redfish and is not supported.');
+            }
+            $ctx = new CollectorContext;
+            $imm2->read($ctx);
+
+            return $ctx->observation;
+        }
 
         $ctx = new CollectorContext(is_string($device->state['main_chassis'] ?? null) ? $device->state['main_chassis'] : null);
         RedfishReader::read($client, $ctx, $root);

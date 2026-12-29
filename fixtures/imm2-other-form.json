@@ -1,0 +1,41 @@
+{
+    "GET /designs/imm/index.php": {
+        "status": 200,
+        "headers": {
+            "content-type": "text/html"
+        },
+        "body": "<html><head><title>Integrated Management Module II</title><script src=\"/designs/imm/js/login.js\"></script></head></html>"
+    },
+    "POST /data/login": {
+        "headers": {
+            "content-type": "text/json",
+            "set-cookie": "_appwebSessionId_=synthetic1; path=/; httponly; secure"
+        },
+        "json": {
+            "status": "ok",
+            "authResult": "0",
+            "forwardUrl": "index-console.php",
+            "errorMsg": "",
+            "token2_name": "ST2",
+            "token2_value": "synthetic2"
+        }
+    },
+    "GET /redfish/v1": {
+        "status": 403,
+        "body": ""
+    },
+    "GET /designs/imm/dataproviders/imm_status_hardware.php": {
+        "json": {
+            "items": [
+                {
+                    "power": "On"
+                }
+            ]
+        }
+    },
+    "GET /data/logout": {
+        "json": {
+            "status": "ok"
+        }
+    }
+}

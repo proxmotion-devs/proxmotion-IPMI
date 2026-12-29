@@ -1,0 +1,16 @@
+{
+    "GET /designs/imm/index.php": {
+        "status": 200,
+        "headers": {
+            "content-type": "text/html"
+        },
+        "body": "<html><head><title>Integrated Management Module II</title><script src=\"/designs/imm/js/login.js\"></script></head></html>"
+    },
+    "POST /data/login": {
+        "json": {
+            "status": "ok",
+            "authResult": "5",
+            "errorMsg": ""
+        }
+    }
+}
