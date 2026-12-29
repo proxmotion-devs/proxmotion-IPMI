@@ -3,13 +3,21 @@
         "json": {
             "@odata.id": "/redfish/v1/",
             "RedfishVersion": "1.6.0",
-            "Managers": { "@odata.id": "/redfish/v1/Managers/" },
-            "Systems": { "@odata.id": "/redfish/v1/Systems/" },
-            "Chassis": { "@odata.id": "/redfish/v1/Chassis/" },
+            "Managers": {
+                "@odata.id": "/redfish/v1/Managers/"
+            },
+            "Systems": {
+                "@odata.id": "/redfish/v1/Systems/"
+            },
+            "Chassis": {
+                "@odata.id": "/redfish/v1/Chassis/"
+            },
             "Oem": {
                 "Hpe": {
                     "Manager": [
-                        { "ManagerType": "iLO 5" }
+                        {
+                            "ManagerType": "iLO 5"
+                        }
                     ]
                 }
             }
@@ -19,7 +27,9 @@
         "json": {
             "@odata.id": "/redfish/v1/Managers/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Managers/1/" }
+                {
+                    "@odata.id": "/redfish/v1/Managers/1/"
+                }
             ]
         }
     },
@@ -29,14 +39,19 @@
             "Id": "1",
             "Model": "iLO 5",
             "FirmwareVersion": "iLO 5 v2.96",
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/": {
         "json": {
             "@odata.id": "/redfish/v1/Systems/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/1/" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/"
+                }
             ]
         }
     },
@@ -50,15 +65,27 @@
             "BiosVersion": "U30 v2.74 (07/21/2023)",
             "HostName": "node02.lab.invalid",
             "PowerState": "On",
-            "Status": { "State": "Enabled", "Health": "OK" },
-            "Processors": { "@odata.id": "/redfish/v1/Systems/1/Processors/" },
-            "Memory": { "@odata.id": "/redfish/v1/Systems/1/Memory/" },
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Processors": {
+                "@odata.id": "/redfish/v1/Systems/1/Processors/"
+            },
+            "Memory": {
+                "@odata.id": "/redfish/v1/Systems/1/Memory/"
+            },
             "Oem": {
                 "Hpe": {
                     "Links": {
-                        "SmartStorage": { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/" }
+                        "SmartStorage": {
+                            "@odata.id": "/redfish/v1/Systems/1/SmartStorage/"
+                        }
                     }
                 }
+            },
+            "LogServices": {
+                "@odata.id": "/redfish/v1/Systems/1/LogServices/"
             }
         }
     },
@@ -66,8 +93,12 @@
         "json": {
             "@odata.id": "/redfish/v1/Systems/1/Processors/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/1/Processors/1/" },
-                { "@odata.id": "/redfish/v1/Systems/1/Processors/2/" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/2/"
+                }
             ]
         }
     },
@@ -82,7 +113,10 @@
             "TotalCores": 12,
             "TotalThreads": 24,
             "MaxSpeedMHz": 3200,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/1/Processors/2/": {
@@ -96,16 +130,25 @@
             "TotalCores": 12,
             "TotalThreads": 24,
             "MaxSpeedMHz": 3200,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/1/Memory/": {
         "json": {
             "@odata.id": "/redfish/v1/Systems/1/Memory/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm1/" },
-                { "@odata.id": "/redfish/v1/Systems/1/Memory/proc2dimm1/" },
-                { "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm2/" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Memory/proc2dimm1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm2/"
+                }
             ]
         }
     },
@@ -120,7 +163,10 @@
             "Manufacturer": "HPE",
             "PartNumber": "840757-091",
             "SerialNumber": "SYNHPED1",
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/1/Memory/proc2dimm1/": {
@@ -134,7 +180,10 @@
             "Manufacturer": "HPE",
             "PartNumber": "840757-091",
             "SerialNumber": "SYNHPED2",
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/1/Memory/proc1dimm2/": {
@@ -142,7 +191,10 @@
             "@odata.id": "/redfish/v1/Systems/1/Memory/proc1dimm2/",
             "Id": "proc1dimm2",
             "DeviceLocator": "PROC 1 DIMM 2",
-            "Status": { "State": "Absent", "Health": null }
+            "Status": {
+                "State": "Absent",
+                "Health": null
+            }
         }
     },
     "GET /redfish/v1/Systems/1/SmartStorage/": {
@@ -150,7 +202,9 @@
             "@odata.id": "/redfish/v1/Systems/1/SmartStorage/",
             "Id": "SmartStorage",
             "Links": {
-                "ArrayControllers": { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/" }
+                "ArrayControllers": {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/"
+                }
             }
         }
     },
@@ -158,7 +212,9 @@
         "json": {
             "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/"
+                }
             ]
         }
     },
@@ -170,12 +226,21 @@
             "Model": "HPE Smart Array P408i-a SR Gen10",
             "SerialNumber": "SYNSAP408",
             "FirmwareVersion": {
-                "Current": { "VersionString": "5.62" }
+                "Current": {
+                    "VersionString": "5.62"
+                }
             },
-            "Status": { "State": "Enabled", "Health": "OK" },
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
             "Links": {
-                "LogicalDrives": { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/" },
-                "PhysicalDrives": { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/" }
+                "LogicalDrives": {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/"
+                },
+                "PhysicalDrives": {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/"
+                }
             }
         }
     },
@@ -183,7 +248,9 @@
         "json": {
             "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/1/" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/LogicalDrives/1/"
+                }
             ]
         }
     },
@@ -194,15 +261,22 @@
             "LogicalDriveName": "OS_RAID1",
             "Raid": "1",
             "CapacityMiB": 921600,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/": {
         "json": {
             "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/1/" },
-                { "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/2/" }
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/2/"
+                }
             ]
         }
     },
@@ -214,13 +288,18 @@
             "Model": "VO000960JWZJL",
             "SerialNumber": "SYNHPESSD1",
             "FirmwareVersion": {
-                "Current": { "VersionString": "HPG1" }
+                "Current": {
+                    "VersionString": "HPG1"
+                }
             },
             "InterfaceType": "SAS",
             "MediaType": "SSD",
             "CapacityMiB": 921600,
             "SSDEnduranceUtilizationPercentage": 4,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Systems/1/SmartStorage/ArrayControllers/0/PhysicalDrives/2/": {
@@ -231,20 +310,27 @@
             "Model": "EG001200JWJNQ",
             "SerialNumber": "SYNHPEHDD2",
             "FirmwareVersion": {
-                "Current": { "VersionString": "HPD3" }
+                "Current": {
+                    "VersionString": "HPD3"
+                }
             },
             "InterfaceType": "SAS",
             "MediaType": "HDD",
             "CapacityMiB": 1146880,
             "RotationalSpeedRpm": 10000,
-            "Status": { "State": "Enabled", "Health": "OK" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
         }
     },
     "GET /redfish/v1/Chassis/": {
         "json": {
             "@odata.id": "/redfish/v1/Chassis/",
             "Members": [
-                { "@odata.id": "/redfish/v1/Chassis/1/" }
+                {
+                    "@odata.id": "/redfish/v1/Chassis/1/"
+                }
             ]
         }
     },
@@ -256,9 +342,16 @@
             "Manufacturer": "HPE",
             "Model": "ProLiant DL380 Gen10",
             "SerialNumber": "SYNILO501",
-            "Status": { "State": "Enabled", "Health": "OK" },
-            "Thermal": { "@odata.id": "/redfish/v1/Chassis/1/Thermal/" },
-            "Power": { "@odata.id": "/redfish/v1/Chassis/1/Power/" }
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "Thermal": {
+                "@odata.id": "/redfish/v1/Chassis/1/Thermal/"
+            },
+            "Power": {
+                "@odata.id": "/redfish/v1/Chassis/1/Power/"
+            }
         }
     },
     "GET /redfish/v1/Chassis/1/Thermal/": {
@@ -274,8 +367,13 @@
                     "ReadingCelsius": 21,
                     "UpperThresholdCritical": 42,
                     "UpperThresholdFatal": 0,
-                    "Oem": { "Hpe": {} },
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Oem": {
+                        "Hpe": {}
+                    },
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Temperatures/1",
@@ -285,8 +383,13 @@
                     "ReadingCelsius": 52,
                     "UpperThresholdCritical": 70,
                     "UpperThresholdFatal": 0,
-                    "Oem": { "Hpe": {} },
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Oem": {
+                        "Hpe": {}
+                    },
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Temperatures/2",
@@ -294,7 +397,10 @@
                     "Name": "03-P/S Zone",
                     "PhysicalContext": "PowerSupply",
                     "ReadingCelsius": null,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ],
             "Fans": [
@@ -304,7 +410,10 @@
                     "Name": "Fan 1",
                     "Reading": 28,
                     "ReadingUnits": "Percent",
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/1/Thermal/#/Fans/1",
@@ -312,7 +421,10 @@
                     "Name": "Fan 2",
                     "Reading": 31,
                     "ReadingUnits": "Percent",
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ]
         }
@@ -326,7 +438,10 @@
                     "@odata.id": "/redfish/v1/Chassis/1/Power/#/PowerControl/0",
                     "MemberId": "0",
                     "PowerConsumedWatts": 198,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ],
             "Redundancy": [
@@ -335,7 +450,10 @@
                     "MemberId": "0",
                     "Mode": "Failover",
                     "MinNumNeeded": 1,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ],
             "PowerSupplies": [
@@ -351,7 +469,10 @@
                     "PowerCapacityWatts": 800,
                     "LineInputVoltage": 228,
                     "LastPowerOutputWatts": 90,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 },
                 {
                     "@odata.id": "/redfish/v1/Chassis/1/Power/#/PowerSupplies/1",
@@ -365,9 +486,99 @@
                     "PowerCapacityWatts": 800,
                     "LineInputVoltage": 228,
                     "LastPowerOutputWatts": 88,
-                    "Status": { "State": "Enabled", "Health": "OK" }
+                    "Status": {
+                        "State": "Enabled",
+                        "Health": "OK"
+                    }
                 }
             ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/",
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/LogServices/SL/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/IML/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/",
+            "Id": "IML",
+            "Entries": {
+                "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/"
+            }
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/IML/Entries/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/",
+            "Members@odata.count": 42,
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/1/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/2/"
+                }
+            ],
+            "Members@odata.nextLink": "/redfish/v1/Systems/1/LogServices/IML/Entries/?$skip=2"
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/IML/Entries/?$skip=12": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/",
+            "Members@odata.count": 42,
+            "Members": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/41/"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/42/"
+                }
+            ]
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/IML/Entries/1/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/1/",
+            "Id": "1",
+            "Created": "2025-01-01T00:00:00Z",
+            "Severity": "OK",
+            "Message": "IML Cleared"
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/IML/Entries/2/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/2/",
+            "Id": "2",
+            "Created": "2025-01-02T00:00:00Z",
+            "Severity": "OK",
+            "Message": "Old"
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/IML/Entries/41/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/41/",
+            "Id": "41",
+            "Created": "2026-12-01T00:00:00Z",
+            "Severity": "Warning",
+            "Message": "System Fans Not Redundant (Location System)"
+        }
+    },
+    "GET /redfish/v1/Systems/1/LogServices/IML/Entries/42/": {
+        "json": {
+            "@odata.id": "/redfish/v1/Systems/1/LogServices/IML/Entries/42/",
+            "Id": "42",
+            "Created": "0000-00-00T00:00:00Z",
+            "Severity": "Critical",
+            "Message": "System Fan Failure (Fan 3)"
         }
     }
 }

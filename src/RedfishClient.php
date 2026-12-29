@@ -147,11 +147,45 @@ final class RedfishClient
                 }
             }
 
-            $next = self::normalizeLink($collection['Members@odata.nextLink'] ?? null);
-            $collection = $next !== null ? $this->get($next) : null;
+            $collection = $this->next($collection['Members@odata.nextLink'] ?? null);
         }
 
         return $resolved;
+    }
+
+    /**
+     * The members of a collection from this one on.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function page(string $path, int $skip): ?array
+    {
+        $target = $path.'?$skip='.$skip;
+        if (! array_key_exists($target, $this->cache)) {
+            $this->cache[$target] = $this->rawFetch($target);
+        }
+
+        return $this->cache[$target];
+    }
+
+    /** @return array<string, mixed>|null */
+    private function next(mixed $link): ?array
+    {
+        $path = self::normalizeLink($link);
+        if ($path === null) {
+            return null;
+        }
+        $uri = is_array($link) ? $link['@odata.id'] : $link;
+        if (preg_match('/[?&](?:\\$|%24)skip=(\d{1,6})(?:&|\z)/i', trim($uri), $match) === 1) {
+            return $this->page($path, (int) $match[1]);
+        }
+        if (str_contains($uri, '?')) {
+            $this->incomplete = true; // Pages of a kind the panel does not let this extension ask for.
+
+            return null;
+        }
+
+        return $this->get($path);
     }
 
     /**
@@ -201,6 +235,23 @@ final class RedfishClient
     public function incomplete(): bool
     {
         return $this->incomplete;
+    }
+
+    /**
+     * Reads something whose absence leaves no part of the hardware out.
+     *
+     * @template T
+     *
+     * @param  callable(): T  $read
+     * @return T
+     */
+    public function optional(callable $read): mixed
+    {
+        $before = $this->incomplete;
+        $result = $read();
+        $this->incomplete = $before;
+
+        return $result;
     }
 
     public function requestCount(): int
@@ -321,7 +372,7 @@ final class RedfishClient
     }
 
     /** @param array<string, mixed> $resource */
-    private static function isExpandedResource(array $resource): bool
+    public static function isExpandedResource(array $resource): bool
     {
         foreach (array_keys($resource) as $key) {
             if (! in_array((string) $key, ['@odata.id', '@odata.type', '@odata.etag', '@odata.context'], true)) {

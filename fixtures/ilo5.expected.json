@@ -321,5 +321,17 @@
     "state": {
         "readings": 1,
         "main_chassis": "1"
-    }
+    },
+    "events": [
+        [
+            null,
+            "critical",
+            "System Fan Failure (Fan 3)"
+        ],
+        [
+            1796083200,
+            "warning",
+            "System Fans Not Redundant (Location System)"
+        ]
+    ]
 }

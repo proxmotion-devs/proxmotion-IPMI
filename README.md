@@ -9,9 +9,10 @@ On a Redfish controller the extension sends only `GET` requests under `/redfish/
 - **System and controller identity**: manufacturer, model, serial number, part number, hostname, power state, BIOS version (inline or from `Bios`), and management controller type, generation, model and firmware version.
 - **Processors and memory**: CPU socket, manufacturer, model, architecture, core and thread counts, maximum clock speed and health; memory slot, capacity (GiB), type, operating speed, manufacturer, part number, serial number and health. Empty sockets and slots (`Status.State: Absent`) are omitted.
 - **Temperatures and fans**: readings, health and hardware thresholds from `ThermalSubsystem` and `Sensors` on newer Redfish controllers, or from `Thermal` on older ones. Fan metrics use `rpm` or `percent` as reported by the controller.
-- **Power supplies and redundancy**: PSU health, model, serial number, firmware, rated capacity, line input voltage, per-PSU input power (`watt`), per-PSU DC output power (`watt`, always labeled as DC output and never as input power), and PSU redundancy mode, minimum needed count and health.
+- **Power supplies and redundancy**: PSU health, model, serial number, firmware, rated capacity, line input voltage, per-PSU input power (`watt`), per-PSU DC output power (`watt`, always labeled as DC output and never as input power), and PSU redundancy mode, minimum needed count and health. Fan redundancy is read the same way.
 - **Energy and input power**: chassis AC input power (`watt`, from `EnvironmentMetrics.PowerWatts` or `PowerControl.PowerConsumedWatts`) and cumulative energy (`kwh`, from `EnvironmentMetrics.EnergykWh` or documented vendor fields, emitted only when the controller reports one). With several chassis, the first one that reports power is the device's own and stays so between readings; the others get figures of their own.
 - **Storage**: RAID and storage controllers, logical volumes (RAID level, capacity, health) and physical drives (protocol, media type, capacity, speed, failure prediction, health and predicted SSD media life left in `percent` when reported).
+- **Hardware log**: the newest 30 entries (10 from a controller that lists only links) of the first of these logs it has: SEL, IML, PlatformLog, ActiveLog, EventLog, Log1. Logs of sign-ins and of every small change, such as Dell's Lifecycle log, are not read. The log is asked for at most every 15 minutes, never decides the health of the device, and needs panel 1.1.0-beta.22 or newer. IMM2 gives no log.
 
 Data quality rules enforced during collection:
 
@@ -107,7 +108,7 @@ From a Proxmotion panel directory (`>=1.1.0`):
 
 ```bash
 php artisan extensions:pack /path/to/ext-ipmi --out=./dist
-php artisan extensions:check ./dist/hardware-monitor-0.2.0.proxext
+php artisan extensions:check ./dist/hardware-monitor-0.3.0.proxext
 ```
 
 The package has no signature of its own. Panels accept it only while the signed extension catalog of Proxmotion lists its digest, so install it from *Extensions → Catalog* (panel 1.1.0-beta.20 or newer).

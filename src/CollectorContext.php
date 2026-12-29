@@ -13,6 +13,9 @@ final class CollectorContext
     /** @var array<string, int> */
     public array $tempRoleCounts = [];
 
+    /** @var array<string, mixed>|null the event log, kept for the next readings */
+    public ?array $log = null;
+
     /** @var array<string, true> */
     private array $seenPaths = [];
 
