@@ -173,8 +173,7 @@ final class StorageReader
         }
 
         $rawId = Status::stringField($drive, 'Id') ?? IdSlug::tailOfUri($odata);
-        $index = $ctx->nextIndex('disk');
-        $label = Labels::numbered('Drive', $index, 64);
+        $label = $ctx->partLabel('disk', Labels::bay($rawId), 'Drive');
         $health = Status::health($drive);
         $failurePredicted = is_bool($drive['FailurePredicted'] ?? null) ? $drive['FailurePredicted'] : null;
         if ($failurePredicted === true && $health === 'ok') {
@@ -214,8 +213,7 @@ final class StorageReader
         ], $problem);
 
         if ($compId !== null && $lifeLeft !== null) {
-            $lifeLabel = ($index >= 1 && $index <= 64) ? "Drive {$index} life left" : 'Drive life left';
-            $ctx->addMetric(IdSlug::metric($compId, 'life_left'), $lifeLabel, $lifeLeft, 'percent', $compId);
+            $ctx->addMetric(IdSlug::metric($compId, 'life_left'), "{$label} life left", $lifeLeft, 'percent', $compId);
         }
     }
 
@@ -259,8 +257,7 @@ final class StorageReader
                     continue;
                 }
 
-                $diskIndex = $ctx->nextIndex('disk');
-                $diskLabel = Labels::numbered('Drive', $diskIndex, 64);
+                $diskLabel = $ctx->partLabel('disk', null, 'Drive');
                 $diskHealth = Status::health($dev);
 
                 $ctx->addComponent('disk', IdSlug::component('disk', $ctrlRawId, $devName), $diskLabel, $diskHealth, [

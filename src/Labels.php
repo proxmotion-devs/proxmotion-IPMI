@@ -16,6 +16,24 @@ final class Labels
         return $total <= 1 ? $base : self::numbered($base, $index, $maxTranslated);
     }
 
+    /** The fan as printed on the server ("System Board Fan3A"), or null. */
+    public static function fan(?string $name): ?string
+    {
+        return preg_match('/\bFan ?([1-9]|[1-5]\d)([A-D]?)$/i', trim((string) $name), $m) === 1 ? "Fan {$m[1]}".strtoupper($m[2]) : null;
+    }
+
+    /** The memory slot as printed on the server ("DIMM B1"), or null. */
+    public static function dimm(?string $slot): ?string
+    {
+        return preg_match('/^DIMM[ _.]?([A-P])([1-9]|1\d)$/i', trim((string) $slot), $m) === 1 ? 'DIMM '.strtoupper($m[1]).$m[2] : null;
+    }
+
+    /** The bay a Dell controller names in its ID ("Disk.Bay.7:Enclosure..."), or null. */
+    public static function bay(string $id): ?string
+    {
+        return preg_match('/^Disk\.Bay\.(\d|[1-5]\d|6[0-3]):/i', $id, $m) === 1 ? "Drive bay {$m[1]}" : null;
+    }
+
     /** @param array<string, int> $roleCounts */
     public static function temperature(?string $rawName, ?string $physicalContext, array &$roleCounts, int $fallbackIndex): string
     {

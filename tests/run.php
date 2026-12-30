@@ -207,7 +207,7 @@ function validateManifest(array $manifest, array &$failures): array
         'format' => 1,
         'id' => 'hardware-monitor',
         'name' => 'Hardware monitor',
-        'version' => '0.4.0',
+        'version' => '0.4.1',
         'publisher' => 'proxmotion-devs',
         'api' => '1.0',
         'namespace' => 'Proxmotion\\HardwareMonitor',
@@ -830,6 +830,9 @@ function validateAndNormalizeObservation(array $data, array $translations, array
  */
 function assertTranslated(string $english, string $context, array $translations, array &$errors): void
 {
+    if (preg_match('/^(Fan [1-5]?\d[A-D]?|DIMM [A-P]1?\d)$/', $english) === 1) {
+        return; // Printed on the server like this, the same in every language.
+    }
     $tr = $translations[$english] ?? null;
     if (! is_string($tr) || trim($tr) === '') {
         $errors[] = "Missing Turkish translation in lang/tr.json for {$context}: \"{$english}\"";

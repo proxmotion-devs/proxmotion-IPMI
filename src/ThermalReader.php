@@ -94,8 +94,7 @@ final class ThermalReader
 
             $rawId = Status::stringField($fan, 'Id') ?? IdSlug::tailOfUri($odata);
             $rawName = Status::stringField($fan, 'Name');
-            $index = $ctx->nextIndex('fan');
-            $label = Labels::numbered('Fan', $index, 64);
+            $label = $ctx->partLabel('fan', Labels::fan($rawName), 'Fan');
             $health = Status::health($fan);
             if ($health === 'unknown' && is_array($linkedSensor)) {
                 $health = Status::health($linkedSensor);
@@ -180,8 +179,7 @@ final class ThermalReader
 
                 $rawId = Status::stringField($sensor, 'Id') ?? IdSlug::tailOfUri($odata);
                 $rawName = Status::stringField($sensor, 'Name');
-                $index = $ctx->nextIndex('fan');
-                $label = Labels::numbered('Fan', $index, 64);
+                $label = $ctx->partLabel('fan', Labels::fan($rawName), 'Fan');
                 $health = Status::health($sensor);
 
                 $details = array_merge([
@@ -256,8 +254,7 @@ final class ThermalReader
                 continue;
             }
 
-            $index = $ctx->nextIndex('fan');
-            $label = Labels::numbered('Fan', $index, 64);
+            $label = $ctx->partLabel('fan', Labels::fan($rawName), 'Fan');
             $health = Status::health($fan);
             $reading = self::parseLegacyFanReading($fan);
 

@@ -26,14 +26,14 @@ Data quality rules enforced during collection:
 
 ## Supported controllers
 
-**No row of this table was tested on a real device yet.** *Documentation* means that the reader follows what the vendor or the DMTF publishes and was run against synthetic answers in `fixtures/`; *published clients* means that the vendor documents nothing and the reader follows what open-source clients of real devices expect. Please open an issue with the model, the firmware version and what was missing or wrong, never with a serial number, address or password.
+**Only iDRAC 8 was read on real devices so far.** *Documentation* means that the reader follows what the vendor or the DMTF publishes and was run against synthetic answers in `fixtures/`; *published clients* means that the vendor documents nothing and the reader follows what open-source clients of real devices expect. Please open an issue with the model, the firmware version and what was missing or wrong, never with a serial number, address or password.
 
 | Controller | Typical servers | Firmware | How it is read | Based on | Recorded answers |
 | --- | --- | --- | --- | --- | --- |
 | HPE iLO 4 | ProLiant Gen8, Gen9 | 2.30 or newer ([Redfish 1.0 since 2.30](https://hewlettpackard.github.io/ilo-rest-api-docs/ilo4)) | Redfish, `Oem.Hp`, SmartStorage | Documentation | `ilo4` |
 | HPE iLO 5 | ProLiant Gen10 | Any | Redfish, `Oem.Hpe`, SmartStorage where `Storage` is missing | Documentation | `ilo5` |
 | HPE iLO 6 | ProLiant Gen11 | Any | Redfish, as iLO 5 | Documentation | None of its own |
-| Dell iDRAC 7 and 8 | PowerEdge 12th and 13th generation | [2.30.30.30](https://www.dell.com/support/manuals/en-us/idrac7-8-lifecycle-controller-v2.30.30.30/redfish_v2.30.30.30/overview) or newer; early ones report less | Redfish | Documentation | None of its own |
+| Dell iDRAC 7 and 8 | PowerEdge 12th and 13th generation; read on a real R630 and R730 | [2.30.30.30](https://www.dell.com/support/manuals/en-us/idrac7-8-lifecycle-controller-v2.30.30.30/redfish_v2.30.30.30/overview) or newer; early ones report less | Redfish | Read on 2026-12-30: iDRAC 8 with 2.60.60.60 and 2.85.85.85 | `idrac8` |
 | Dell iDRAC 9 | PowerEdge 14th to 16th generation | Any | Redfish, `Oem.Dell` | Documentation | `idrac9` |
 | Lenovo XCC and XCC2 | ThinkSystem | [Any documented one](https://pubs.lenovo.com/xcc-restapi/) | Redfish | Documentation | `xcc` |
 | Supermicro | [X10 and H11 or newer](https://www.supermicro.com/en/solutions/management-software/redfish) | Depends on the board; Redfish may need the licence `SFT-OOB-LIC` or `SFT-DCMS-SINGLE` | Redfish | Documentation | `modern-subsystems` (not specific to it) |
@@ -113,7 +113,7 @@ From a Proxmotion panel directory (`>=1.1.0`):
 
 ```bash
 php artisan extensions:pack /path/to/ext-ipmi --out=./dist
-php artisan extensions:check ./dist/hardware-monitor-0.4.0.proxext
+php artisan extensions:check ./dist/hardware-monitor-0.4.1.proxext
 ```
 
 The package has no signature of its own. Panels accept it only while the signed extension catalog of Proxmotion lists its digest, so install it from *Extensions → Catalog* (panel 1.1.0-beta.20 or newer).

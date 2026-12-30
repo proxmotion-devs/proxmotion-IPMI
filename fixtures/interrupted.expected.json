@@ -70,7 +70,7 @@
         {
             "kind": "memory",
             "id": "memory-system-embedded-1-dimm-socket-a1",
-            "label": "Memory module 1",
+            "label": "DIMM A1",
             "health": "ok",
             "details": {
                 "Slot": "DIMM A1",
@@ -206,7 +206,7 @@
         {
             "kind": "fan",
             "id": "fan-system-embedded-1-system-board-fan1a",
-            "label": "Fan 1",
+            "label": "Fan 1A",
             "health": "ok",
             "details": {
                 "Sensor": "System Board Fan1A",
@@ -219,7 +219,7 @@
         {
             "kind": "fan",
             "id": "fan-system-embedded-1-system-board-fan2a",
-            "label": "Fan 2",
+            "label": "Fan 2A",
             "health": "ok",
             "details": {
                 "Sensor": "System Board Fan2A",
@@ -334,14 +334,14 @@
         },
         {
             "key": "fan-system-embedded-1-system-board-fan1a.rpm",
-            "label": "Fan 1",
+            "label": "Fan 1A",
             "value": 4320,
             "unit": "rpm",
             "component": "fan-system-embedded-1-system-board-fan1a"
         },
         {
             "key": "fan-system-embedded-1-system-board-fan2a.rpm",
-            "label": "Fan 2",
+            "label": "Fan 2A",
             "value": 4200,
             "unit": "rpm",
             "component": "fan-system-embedded-1-system-board-fan2a"

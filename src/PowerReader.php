@@ -71,7 +71,7 @@ final class PowerReader
                 }
 
                 if (! $foundModernPsus && is_array($power['PowerSupplies'] ?? null)) {
-                    self::readLegacyPsus($ctx, $power['PowerSupplies'], $chassisScope);
+                    self::readLegacyPsus($ctx, $power['PowerSupplies'], $chassisScope, $inputWatts);
                 }
             }
         }
@@ -126,8 +126,13 @@ final class PowerReader
     }
 
     /** @param list<mixed> $items */
-    private static function readLegacyPsus(CollectorContext $ctx, array $items, string $chassisScope): void
+    private static function readLegacyPsus(CollectorContext $ctx, array $items, string $chassisScope, int|float|null $chassisWatts): void
     {
+        // An iDRAC8 (firmware 2.85) gives the highest input its power supplies are made for, 900 W each while the server drew 148 W.
+        // Together they cannot take much more than the server does, so such figures are no readings.
+        $sum = array_sum(array_map(static fn (mixed $psu): int|float => is_array($psu) && ! Status::isAbsent($psu) ? (Status::numberField($psu, 'PowerInputWatts') ?? 0) : 0, $items));
+        $measured = $chassisWatts === null || $sum <= 1.5 * $chassisWatts + 50;
+
         foreach ($items as $i => $psu) {
             if (! is_array($psu) || Status::isAbsent($psu)) {
                 continue;
@@ -145,7 +150,7 @@ final class PowerReader
                 ?? (string) $i;
 
             $inputVoltage = Status::numberField($psu, 'LineInputVoltage');
-            $psuInputWatts = Status::numberField($psu, 'PowerInputWatts');
+            $psuInputWatts = $measured ? Status::numberField($psu, 'PowerInputWatts') : null;
             // PowerOutputWatts and LastPowerOutputWatts are DC output power, never AC input power.
             $psuDcOutputWatts = Status::numberField($psu, 'PowerOutputWatts')
                 ?? Status::numberField($psu, 'LastPowerOutputWatts');
